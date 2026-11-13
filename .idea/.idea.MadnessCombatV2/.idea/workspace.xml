@@ -11,24 +11,55 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c552b08f-9d67-473b-add4-69dec5e6721e" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/indexLayout.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/CrosshairScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/CrosshairScript.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Player/Animations/Player.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Player/Animations/Player.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Player/Player.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Player/Player.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefab/TestEnemy 1.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefab/TestEnemy 1.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Prefab/TestEnemy.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Prefab/TestEnemy.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/RoomTest.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/RoomTest.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/CrosshairScript.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/CrosshairScript.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/OpenMenu.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/OpenMenu.cs.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ClothesScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ClothesScript.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/FloorScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/FloorScript.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealingUIScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealingUIScript.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthScript.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/HealthUIScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/HealthUIScript.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/MouseWeightedCameraScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/MouseWeightedCameraScript.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/SetTarget.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/SetTarget.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/TextMesh Pro/Resources/Fonts &amp; Materials/LiberationSans SDF - Fallback.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ItemData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ItemData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Equip.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Equip.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Equip.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Equip.anim.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Firing1.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Firing1.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Firing2.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Firing2.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Heckler &amp; Koch G41.controller" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Heckler &amp; Koch G41.controller.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Idle.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Idle.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Reloading.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Reloading.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Reloading.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Reloading.anim.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Heckler &amp; Koch G41.asset" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Heckler &amp; Koch G41.asset.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/AmmoClip.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/AmmoClip.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/AmmoClip.prefab.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/AmmoClip.prefab.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Heckler &amp; Koch G41.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Heckler &amp; Koch G41.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Mag.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Mag.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Click.wav.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Click.wav.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Clip Out.wav" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Clip Out.wav" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Clip Out.wav.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Clip Out.wav.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/GettingMag.wav" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/GettingMag.wav" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/GettingMag.wav.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/GettingMag.wav.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/MagIN.wav.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/MagIN.wav.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/pistol-loaded-to-fire.mp3.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/pistol-loaded-to-fire.mp3.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Equip.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Equip.anim.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Firing.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Firing.anim.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Pistol.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Pistol.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Reloading.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Reloading.anim.meta" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Prefabs/Pistol.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Prefabs/Pistol.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/loadingScript.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/loadingScript.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/mouseTooltip.cs" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/mouseTooltip.cs.meta" beforeDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -62,61 +93,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0000011987844297" />
-      <entry key="MS500" value="1.0705038763416637" />
-      <entry key="S2" value="1.9953656802448672" />
-      <entry key="S5" value="3.855262818888086" />
-      <entry key="S10" value="6.101102734763692" />
-      <entry key="S30" value="10.994976591839974" />
-      <entry key="S60" value="14.811829608664782" />
-      <entry key="M2" value="18.53955430292134" />
-      <entry key="M5" value="22.488694130322017" />
-      <entry key="M10" value="25.707162872904565" />
-      <entry key="M15" value="28.303508371830517" />
-      <entry key="M30" value="38.14598992755268" />
-      <entry key="H1" value="74.48973030638255" />
-      <entry key="H2" value="160.88799836987886" />
-      <entry key="H4" value="283.9257199799809" />
-      <entry key="D1" value="932.7880302363218" />
-      <entry key="W1" value="1686.1635768309907" />
+      <entry key="MS100" value="1.0596788709248766E-33" />
+      <entry key="MS500" value="2.5447154943687125E-7" />
+      <entry key="S2" value="0.026820191824028457" />
+      <entry key="S5" value="0.3481718457122689" />
+      <entry key="S10" value="0.9300435301231168" />
+      <entry key="S30" value="1.9873535852494335" />
+      <entry key="S60" value="2.951426570678497" />
+      <entry key="M2" value="5.919008032944057" />
+      <entry key="M5" value="15.150158390509958" />
+      <entry key="M10" value="27.714959188118783" />
+      <entry key="M15" value="36.554087586945876" />
+      <entry key="M30" value="54.67180761484824" />
+      <entry key="H1" value="93.27906706673208" />
+      <entry key="H2" value="179.58577899868436" />
+      <entry key="H4" value="305.15087365671803" />
+      <entry key="D1" value="961.3626752897044" />
+      <entry key="W1" value="1720.999957801657" />
     </decayedCancelled>
     <decayedSelected>
-      <entry key="MS100" value="1.4792195272244015E-44" />
-      <entry key="MS500" value="1.7144841522510258E-9" />
-      <entry key="S2" value="0.0072763952702446745" />
-      <entry key="S5" value="0.19799843189388355" />
-      <entry key="S10" value="0.7504064394847169" />
-      <entry key="S30" value="3.016482796219692" />
-      <entry key="S60" value="5.430314362371889" />
-      <entry key="M2" value="7.941717350046145" />
-      <entry key="M5" value="11.245636373290358" />
-      <entry key="M10" value="14.631312779433452" />
-      <entry key="M15" value="17.38036596435085" />
-      <entry key="M30" value="26.458350477730747" />
-      <entry key="H1" value="51.991856990198514" />
-      <entry key="H2" value="103.51145431972508" />
-      <entry key="H4" value="172.79263957515448" />
-      <entry key="D1" value="462.23881176409185" />
-      <entry key="W1" value="758.0298966601282" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0000882527035244" />
+      <entry key="S2" value="1.0969241507933756" />
+      <entry key="S5" value="1.3931631462776806" />
+      <entry key="S10" value="1.6270272292952521" />
+      <entry key="S30" value="1.8559113793666686" />
+      <entry key="S60" value="1.925190101965638" />
+      <entry key="M2" value="1.984031336939604" />
+      <entry key="M5" value="3.2028277605064233" />
+      <entry key="M10" value="7.242335264398896" />
+      <entry key="M15" value="11.173982673930581" />
+      <entry key="M30" value="21.93269400816355" />
+      <entry key="H1" value="47.27097874425402" />
+      <entry key="H2" value="98.65725413330001" />
+      <entry key="H4" value="169.6252983415008" />
+      <entry key="D1" value="464.1170509341436" />
+      <entry key="W1" value="763.0637082392652" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.0010394240093612723" />
-      <entry key="MS500" value="0.25828672682221004" />
-      <entry key="S2" value="1.268867575621029" />
-      <entry key="S5" value="3.4179422140997295" />
-      <entry key="S10" value="6.353662981539212" />
-      <entry key="S30" value="13.67781315505692" />
-      <entry key="S60" value="19.97006209815758" />
-      <entry key="M2" value="26.2835926577156" />
-      <entry key="M5" value="33.62317891022651" />
-      <entry key="M10" value="40.267559073536304" />
-      <entry key="M15" value="45.62870289759093" />
-      <entry key="M30" value="64.56503910546132" />
-      <entry key="H1" value="126.44581730909557" />
-      <entry key="H2" value="264.3645097327885" />
-      <entry key="H4" value="456.6891424731779" />
-      <entry key="D1" value="1395.012031199235" />
-      <entry key="W1" value="2444.189744445226" />
+      <entry key="MS100" value="1.9448251759632294E-5" />
+      <entry key="MS500" value="0.11423101800937896" />
+      <entry key="S2" value="0.6377778963044604" />
+      <entry key="S5" value="1.3099014158455737" />
+      <entry key="S10" value="2.1152920287291144" />
+      <entry key="S30" value="3.542844330327002" />
+      <entry key="S60" value="4.689426173044465" />
+      <entry key="M2" value="7.792036332687619" />
+      <entry key="M5" value="18.283694114495443" />
+      <entry key="M10" value="34.89505523099436" />
+      <entry key="M15" value="47.6709012099964" />
+      <entry key="M30" value="76.55813695170322" />
+      <entry key="H1" value="140.50950183251365" />
+      <entry key="H2" value="278.2054300560393" />
+      <entry key="H4" value="474.7452745969678" />
+      <entry key="D1" value="1425.464499064223" />
+      <entry key="W1" value="2484.0598631678413" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">

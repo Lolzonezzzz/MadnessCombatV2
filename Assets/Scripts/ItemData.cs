@@ -38,6 +38,7 @@ public class ItemData : ScriptableObject
     public AudioClip equipSound;
     public AudioClip firingSound;
     public AudioClip[] reloadSound;
+    public bool hasMultipleFiringAnim;
 
     [Header("Tetris Inventory Stats")] 
     public int height;

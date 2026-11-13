@@ -382,7 +382,7 @@ public class GunManagement : MonoBehaviour
         _canShoot = false;
         for (int i = 0; i < burstCount; i++)
         {
-            if (_weaponTypes != ItemData.WeaponTypes.Pistols)
+            if (currentyHolding.hasMultipleFiringAnim)
             {
                 int randomShootingAim = Random.Range(0, 2);
 
@@ -405,7 +405,8 @@ public class GunManagement : MonoBehaviour
                 AudioSource.PlayClipAtPoint(firingSfx, transform.position, 6f);
             for (int s = 0; s < bulletsPerShot; s++)
             {
-                float t = bulletsPerShot == 1 ? 0.5f : (float)i / (bulletsPerShot - 1);
+                // Single shot: random offset within the spread. Multi-shot: fan out from -spread to +spread.
+                float t = bulletsPerShot == 1 ? Random.Range(0f, 1f) : (float)s / (bulletsPerShot - 1);
 
                 float shotAngle = _playerDirection.angle +
                                   Mathf.Lerp(-spreadAngle, spreadAngle, t);
@@ -430,11 +431,13 @@ public class GunManagement : MonoBehaviour
                 -_mainCamera.transform.position.z)
         );
         mousePos.z = 0f;
-        float offset = Random.Range(-spreadAngle, spreadAngle);
+        Vector2 aimDirection = (Vector2)aimPoint.right;
+        float aimAngle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
+        float offset = shotAngle - aimAngle;
 
         Vector2 shootDirection =
             Quaternion.Euler(0, 0, offset) *
-            (Vector2)aimPoint.right;
+            aimDirection;
 			
         float distance = Vector2.Distance(mousePos, aimPoint.position);
         LayerMask targetLayerMask = default;
@@ -928,7 +931,7 @@ public class GunManagement : MonoBehaviour
                 _shellEject = _weapomPrefab.transform.Find("ShellEject");
             }
 
-            aimPoint = _weapomPrefab.transform.Find("AimPoint")?.transform;
+            aimPoint = _weapomPrefab.transform.Find("AimPoint");
 
 
             AudioSource.PlayClipAtPoint(currentyHolding.equipSound, transform.position, 2f);
@@ -962,12 +965,38 @@ public class GunManagement : MonoBehaviour
         aimPoint = null;
     }
 
+    // Aiming: orient the gun's aim point straight at the mouse
+    // (isometric top-down shooter - mouse in screen space -> world direction)
+    private void AimGunAtMouse()
+    {
+        if (_mainCamera == null || aimPoint == null)
+            return;
+
+        Vector3 mouseWorld = _mainCamera.ScreenToWorldPoint(new Vector3(
+            Input.mousePosition.x, Input.mousePosition.y,
+            -_mainCamera.transform.position.z));
+        mouseWorld.z = aimPoint.position.z;
+
+        Vector2 toMouse = (Vector2)mouseWorld - (Vector2)transform.position;
+        if (toMouse.sqrMagnitude <= 0.0001f)
+            return;
+
+        float aimAngle = Mathf.Atan2(toMouse.y, toMouse.x) * Mathf.Rad2Deg;
+        transform.rotation = Quaternion.Euler(0, 0, aimAngle);
+    }
+
     void LateUpdate()
     {
         if (_playerDirection != null) // player
         {
             float angle = _playerDirection.angle;
             transform.rotation = Quaternion.Euler(0, 0, angle);
+
+            // Player aiming: point the gun's aim direction straight at the mouse
+            if (aimPoint != null)
+            {
+                AimGunAtMouse();
+            }
 
             const float flipThreshold = 90f;
             bool shouldFlip = Mathf.Abs(angle) >= flipThreshold;

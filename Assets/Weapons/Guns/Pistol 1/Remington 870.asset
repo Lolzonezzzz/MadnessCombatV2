@@ -10,34 +10,35 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 255ac4d918fda224da7108f89993953c, type: 3}
-  m_Name: Heckler & Koch G41
+  m_Name: Remington 870
   m_EditorClassIdentifier: 
-  itemname: Heckler & Koch G41
-  weaponTypes: 1
-  damage: 16
-  range: 100
-  fireRate: 0.12
-  bulletSpeed: 20
+  itemname: Remington 870
+  weaponTypes: 2
+  damage: 5
+  range: 45
+  fireRate: 1
+  bulletSpeed: 25
   bulletPirecing: 1
   statusEffectOnHit: 0
   statusEffectCooldown: 0
   burstCount: 1
-  bulletsPerShot: 1
-  bulletSpread: 8
+  bulletsPerShot: 8
+  bulletSpread: 15
   explosionRadius: 0
-  ammoCapacity: 30
-  currentAmmoReserve: 100
-  gunReloadSpeed: 1
+  ammoCapacity: 6
+  currentAmmoReserve: 48
+  gunReloadSpeed: 2
   icon: {fileID: 0}
-  gunModel: {fileID: 8111357030720605686, guid: 759ce36b6817e6fdda4bcf5b3ebeffd5, type: 3}
-  shellEject: {fileID: 7874654888633943328, guid: f9800e07c5f2545bf9eaedc4913f24d3, type: 3}
+  gunModel: {fileID: 8111357030720605686, guid: 32435e160838017cf97dba2adcd4d313, type: 3}
+  shellEject: {fileID: 7874654888633943328, guid: 19dcc58e59c682c4099eb122d3ca7866, type: 3}
   equipSound: {fileID: 8300000, guid: 8ace81ba52f959240aec4a0bb04f2267, type: 3}
-  firingSound: {fileID: 8300000, guid: 706a15b93e06a9c47997b661a6e252b0, type: 3}
+  firingSound: {fileID: 8300000, guid: 74960332659667e4093a690f7ba6e6b2, type: 3}
   reloadSound:
   - {fileID: 8300000, guid: ce7a78a5563a8a844bbe3a8d9fd435e5, type: 3}
   - {fileID: 8300000, guid: e051f26dbea6a614e9a2fc9e21b5ea4f, type: 3}
-  - {fileID: 8300000, guid: f9b5840479f0ea7ed9da56585a839b4d, type: 3}
-  - {fileID: 8300000, guid: cb0d557d7da07674f83457d94d46e7ad, type: 3}
+  - {fileID: 8300000, guid: 55163f3b3c8abb74eb565fd57f34cb6e, type: 3}
+  - {fileID: 8300000, guid: 9f8af9d91301fdb4c957a9f2b3c3a26e, type: 3}
+  hasMultipleFiringAnim: 0
   height: 1
   width: 1
   rotating: 1
