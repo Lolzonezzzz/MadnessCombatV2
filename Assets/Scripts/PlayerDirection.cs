@@ -51,13 +51,11 @@ public class PlayerDirection : MonoBehaviour
     private void LateUpdate()
     {
         if (_movementScript.IsDashing) return;
+        
+        AimInput.Tick();
 
-        Vector3 mousePos = _mainCamera.ScreenToWorldPoint(
-            new Vector3(Input.mousePosition.x, Input.mousePosition.y,
-                -_mainCamera.transform.position.z));
-
-        Vector2 toMouse = (Vector2)(mousePos - aimOrigin.position);
-
+        Vector3 aimPos = AimInput.GetAimWorldPoint(_mainCamera, aimOrigin.position);
+        Vector2 toMouse = (Vector2)(aimPos - aimOrigin.position);
         // Too close: keep everything exactly as it was
         if (toMouse.magnitude < minMouseDistance) return;
 

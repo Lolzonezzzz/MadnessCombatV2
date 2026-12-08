@@ -135,13 +135,17 @@ public class GunManagement : MonoBehaviour
     // Update is called once per frame
     private void Update()
     {
-        if (_playerDirection != null) // filtering input by who is the holder of this script
+        if (_playerDirection != null)
         {
-            // Mouse click pickup
-            if (Input.GetMouseButtonDown(0))
+            AimInput.Tick();
+
+            // Pickup (click on item, or A button / nearest item with stick)
+            if (AimInput.FireDown || AimInput.PickUpDown)
             {
-                Vector2 mousePos = _mainCamera.ScreenToWorldPoint(Input.mousePosition);
-                Collider2D hit = Physics2D.OverlapPoint(mousePos, pickUpMask);
+                Collider2D hit = AimInput.UsingStick
+                    ? Physics2D.OverlapCircle(transform.position, pickUpRange, pickUpMask)
+                    : Physics2D.OverlapPoint(AimInput.GetAimWorldPoint(_mainCamera, transform.position), pickUpMask);
+
                 if (hit != null)
                 {
                     ItemPickUp pickup = hit.GetComponent<ItemPickUp>();
@@ -174,10 +178,8 @@ public class GunManagement : MonoBehaviour
 
             if (aimPoint)
             {
-                if (Input.GetMouseButton(0) && _canShoot && !_isEquipping && !_isReloading && !EventSystem.current.IsPointerOverGameObject())
-                {
+                if (AimInput.FireHeld && _canShoot && !_isEquipping && !_isReloading && !AimInput.BlockedByUI)
                     StartCoroutine(BurstFire());
-                }
             }
 
             if (Input.GetKeyDown(KeyCode.X))
@@ -195,21 +197,18 @@ public class GunManagement : MonoBehaviour
             }
 
 
-            if (Input.GetMouseButtonDown(0) && aimPoint == null && (currentyHolding == null || currentyHolding.shellEject == null) &&
-                _canSwing &&!EventSystem.current.IsPointerOverGameObject()) // melee
+            if (AimInput.FireDown && aimPoint == null &&
+                (currentyHolding == null || currentyHolding.shellEject == null) &&
+                _canSwing && !AimInput.BlockedByUI)
             {
                 StartCoroutine(SwingMeleeScript());
             }
 
-            if (Input.GetKeyDown(KeyCode.G) && _canThrown && !_isEquipping && !_isReloading)
-            {
+            if (AimInput.ThrowDown && _canThrown && !_isEquipping && !_isReloading)
                 StartCoroutine(ThrowGun());
-            }
 
-            if (Input.GetKeyDown(KeyCode.R) && !_isReloading && !_isEquipping && aimPoint != null)
-            {
+            if (AimInput.ReloadDown && !_isReloading && !_isEquipping && aimPoint != null)
                 StartCoroutine(Reload());
-            }
         }
     }
     
@@ -290,10 +289,8 @@ public class GunManagement : MonoBehaviour
         
         
         yield return new WaitForSeconds(0.1f);
-        Vector3 mousePos = _mainCamera.ScreenToWorldPoint(
-            new Vector3(Input.mousePosition.x, Input.mousePosition.y,
-                -_mainCamera.transform.position.z)
-        );
+        Vector3 mousePos = AimInput.GetAimWorldPoint(_mainCamera, transform.position);
+        
         mousePos.z = 0f;
         Collider2D mouseOverlap = Physics2D.OverlapPoint(mousePos, canDamage);
         if (mouseOverlap != null)
@@ -367,6 +364,8 @@ public class GunManagement : MonoBehaviour
         }
     }
     
+    
+    
 
     IEnumerator BurstFire()
     {
@@ -426,10 +425,7 @@ public class GunManagement : MonoBehaviour
 
     private void Shoot(float shotAngle)
     {
-        Vector3 mousePos = _mainCamera.ScreenToWorldPoint(
-            new Vector3(Input.mousePosition.x, Input.mousePosition.y,
-                -_mainCamera.transform.position.z)
-        );
+        Vector3 mousePos = AimInput.GetAimWorldPoint(_mainCamera, transform.position);
         mousePos.z = 0f;
         Vector2 aimDirection = (Vector2)aimPoint.right;
         float aimAngle = Mathf.Atan2(aimDirection.y, aimDirection.x) * Mathf.Rad2Deg;
@@ -776,9 +772,7 @@ public class GunManagement : MonoBehaviour
         _canShoot = false;
         _lastHolding = null;
 
-        Vector3 mousePos = _mainCamera.ScreenToWorldPoint(
-            new Vector3(Input.mousePosition.x, Input.mousePosition.y,
-                -_mainCamera.transform.position.z));
+        Vector3 mousePos = AimInput.GetAimWorldPoint(_mainCamera, transform.position);
         mousePos.z = 0f;
 
         Vector2 throwDir = (mousePos - transform.position).normalized;
@@ -965,28 +959,30 @@ public class GunManagement : MonoBehaviour
         aimPoint = null;
     }
 
-    // Aiming: orient the gun's aim point straight at the mouse
-    // (isometric top-down shooter - mouse in screen space -> world direction)
+
     private void AimGunAtMouse()
     {
-        if (_mainCamera == null || aimPoint == null)
-            return;
+        if (_mainCamera == null || aimPoint == null) return;
 
-        Vector3 mouseWorld = _mainCamera.ScreenToWorldPoint(new Vector3(
-            Input.mousePosition.x, Input.mousePosition.y,
-            -_mainCamera.transform.position.z));
-        mouseWorld.z = aimPoint.position.z;
+        Vector3 aimWorld = AimInput.GetAimWorldPoint(_mainCamera, transform.position);
+        Vector2 toAim = (Vector2)aimWorld - (Vector2)transform.position;
+        if (toAim.sqrMagnitude <= 0.0001f) return;
 
-        Vector2 toMouse = (Vector2)mouseWorld - (Vector2)transform.position;
-        if (toMouse.sqrMagnitude <= 0.0001f)
-            return;
-
-        float aimAngle = Mathf.Atan2(toMouse.y, toMouse.x) * Mathf.Rad2Deg;
+        float aimAngle = Mathf.Atan2(toAim.y, toAim.x) * Mathf.Rad2Deg;
         transform.rotation = Quaternion.Euler(0, 0, aimAngle);
     }
+    
 
     void LateUpdate()
     {
+        AimInput.Tick();
+        
+        // Only block mouse offset over UI, never the whole follow
+        bool overUI = !AimInput.UsingStick && EventSystem.current != null
+                                           && EventSystem.current.IsPointerOverGameObject();
+        Vector2 lookDir = Vector2.zero;
+        
+  
         if (_playerDirection != null) // player
         {
             float angle = _playerDirection.angle;

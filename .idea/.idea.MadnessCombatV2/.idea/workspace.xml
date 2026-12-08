@@ -11,55 +11,12 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="c552b08f-9d67-473b-add4-69dec5e6721e" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/Assets/AimInput.cs" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/Assets/AimInput.cs.meta" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/CrosshairScript.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/CrosshairScript.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/OpenMenu.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/OpenMenu.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ItemData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ItemData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Equip.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Equip.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Equip.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Equip.anim.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Firing1.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Firing1.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Firing2.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Firing2.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Heckler &amp; Koch G41.controller" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Heckler &amp; Koch G41.controller.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Idle.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Idle.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Reloading.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Reloading.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Reloading.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Reloading.anim.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Heckler &amp; Koch G41.asset" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Heckler &amp; Koch G41.asset.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/AmmoClip.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/AmmoClip.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/AmmoClip.prefab.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/AmmoClip.prefab.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Heckler &amp; Koch G41.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Heckler &amp; Koch G41.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Mag.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Mag.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Click.wav.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Click.wav.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Clip Out.wav" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Clip Out.wav" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Clip Out.wav.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/Clip Out.wav.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/GettingMag.wav" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/GettingMag.wav" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/GettingMag.wav.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/GettingMag.wav.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/MagIN.wav.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/MagIN.wav.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/pistol-loaded-to-fire.mp3.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Sounds/pistol-loaded-to-fire.mp3.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Equip.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Equip.anim.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Firing.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Firing.anim.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Pistol.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Pistol.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Reloading.anim.meta" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Reloading.anim.meta" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Prefabs/Pistol.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Prefabs/Pistol.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/loadingScript.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/loadingScript.cs.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/mouseTooltip.cs" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/mouseTooltip.cs.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerDirection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerDirection.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/InputManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/InputManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -70,6 +27,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/Assets/AimInput.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/BoxLootBox.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/ClothesScript.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/EnemiesUI.cs" root0="FORCE_HIGHLIGHTING" />
@@ -84,7 +42,6 @@
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/PlayerMovement.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/RoomEnemyConfig.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/Assets/Scripts/enemy_SpawnPointMaker.cs" root0="FORCE_HIGHLIGHTING" />
-    <setting file="file://$PROJECT_DIR$/Assets/mouseTooltip.cs" root0="FORCE_HIGHLIGHTING" />
   </component>
   <component name="McpProjectServerCommands">
     <commands />
