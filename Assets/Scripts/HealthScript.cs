@@ -5,6 +5,7 @@ using UnityEngine.AI;
 
 public class HealthScript : MonoBehaviour
 {
+    
     [HideInInspector] 
     public float brainhealth, headhealth, bodyhealth, hearthealth, lungshealth;
     public float Brainhealth, Headhealth, Bodyhealth, Hearthealth, Lungshealth;
@@ -77,7 +78,7 @@ public class HealthScript : MonoBehaviour
 
         if (!_isDead && (brainhealth <= 0 || headhealth <= 0 || bodyhealth <= 0 || hearthealth <= 0 || lungshealth <= 0))
         {
-            OnDeath();
+            //OnDeath();
         }
 
         if (_isDead && _torso != null && gameObject.CompareTag("Enemy"))
@@ -96,7 +97,7 @@ public class HealthScript : MonoBehaviour
         }
     }
 
-    public void OnDamageTaken(BodyParts bodypart, float damage, GameObject target)
+    public void OnDamageTaken(BodyParts bodypart, float damage, GameObject aggressor)
     {
         if (_canTakeDamage && dashingInvincibility)
         {
@@ -150,7 +151,7 @@ public class HealthScript : MonoBehaviour
                     Rigidbody2D headRb = head.GetComponent<Rigidbody2D>();
                     if (headRb != null)
                     {
-                        Vector2 knockDir = ((Vector2)transform.position - (Vector2)target.transform.position)
+                        Vector2 knockDir = ((Vector2)transform.position - (Vector2)aggressor.transform.position)
                             .normalized;
                         headRb.AddForce(knockDir * knockbackForce, ForceMode2D.Impulse);
                     }
@@ -217,7 +218,7 @@ public class HealthScript : MonoBehaviour
     }
 
 
-
+/*
     public void OnDeath()
     {
         if (_isDead) return;
@@ -322,4 +323,5 @@ public class HealthScript : MonoBehaviour
             }
         }
     }
+    */
 }

@@ -86,14 +86,14 @@ public class CrosshairScript : MonoBehaviour
         if (_gunManagement == null || _gunManagement.aimPoint == null || _mainCamera == null)
             return 0f;
 
-        if (_gunManagement.currentyHolding == null)
+        if (_gunManagement.heldGunId == null)
             return 0f;
 
-        float spread = _gunManagement.currentyHolding.bulletSpread;
+        float spread = _gunManagement.heldGunId.bulletSpread;
         if (spread <= 0f)
             return 0f;
 
-        Vector2 muzzleScreen = _mainCamera.WorldToScreenPoint(_gunManagement.aimPoint.position);
+        Vector2 muzzleScreen = _mainCamera.WorldToScreenPoint(_gunManagement.aimPoint.transform.position);
         float distancePixels = Vector2.Distance(muzzleScreen, Input.mousePosition);
         float gapPixels = Mathf.Tan(spread * Mathf.Deg2Rad) * distancePixels;
 

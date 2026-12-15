@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 700d041137644089919429dce89d9038, type: 3}
+  m_Name: GroundSlam
+  m_EditorClassIdentifier: 
+  cooldown: 4
+  friendlyFire: 0
+  targetted:
+    serializedVersion: 2
+    m_Bits: 3072
+  damage: 12
+  radius: 12
+  debrisGo: {fileID: 4375783539175400445, guid: 4821aaf6eb4f037baa699fe39c4a4e67, type: 3}
+  debris:
+  - {fileID: -879529797, guid: 93e5eccb15d9cab4c92939aa2db6573f, type: 3}
+  - {fileID: 602501413, guid: 93e5eccb15d9cab4c92939aa2db6573f, type: 3}
+  - {fileID: 1555226876, guid: 93e5eccb15d9cab4c92939aa2db6573f, type: 3}
+  - {fileID: -281229628, guid: 93e5eccb15d9cab4c92939aa2db6573f, type: 3}
+  - {fileID: 1252280020, guid: 93e5eccb15d9cab4c92939aa2db6573f, type: 3}
+  - {fileID: -1294952592, guid: 93e5eccb15d9cab4c92939aa2db6573f, type: 3}
+  - {fileID: 148896358, guid: 93e5eccb15d9cab4c92939aa2db6573f, type: 3}
+  - {fileID: 1855983009, guid: 93e5eccb15d9cab4c92939aa2db6573f, type: 3}
+  rollDistanceMin: 2
+  rollDistanceMax: 4
+  rollForce: 8

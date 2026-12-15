@@ -4,6 +4,7 @@ using UnityEngine.UI;
 
 public class HealthUIScript : MonoBehaviour, IPointerClickHandler
 {
+    
     private HealthScript _healthScript;
     public HealthScript.BodyParts bodyPart;
     private Image image;

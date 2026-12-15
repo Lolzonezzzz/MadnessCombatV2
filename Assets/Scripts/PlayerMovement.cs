@@ -159,7 +159,7 @@ public class PlayerMovement : MonoBehaviour
 
         _isDashing = false;
         GunManagement aim = gameObject.GetComponentInChildren<GunManagement>();
-        aim.unequipHands();
+        //aim.unequipHands();
         health.dashingInvincibility = true;
         _rb.velocity = Vector2.zero;
         _rb.angularVelocity = 0f;

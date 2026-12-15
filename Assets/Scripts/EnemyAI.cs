@@ -2,10 +2,13 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using NaughtyAttributes;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
+
+
 
 public class EnemyAI : MonoBehaviour
 {
@@ -21,6 +24,7 @@ public class EnemyAI : MonoBehaviour
     [HideInInspector]public Vector2 direction; 
     [SerializeField]private ItemData[] itemData;
     private GunManagement _gun;
+    [SerializeField] public Attacks[] attackPatterns;
 
     [ShowIf("aiType", AIType.Rusher)] [SerializeField]
     private bool startAttacking;
@@ -48,22 +52,13 @@ public class EnemyAI : MonoBehaviour
 
     [ShowIf("aiType", AIType.Shooter)] [SerializeField]
     private GameObject[] playerBodyPart;
-    
-    [ShowIf("aiType", AIType.Flanker)] [SerializeField]
-    private float timetoAttack;
-    
-    [ShowIf("aiType", AIType.Flanker)] [SerializeField]
-    private float dashdistance;
-    
-    [ShowIf("aiType", AIType.Flanker)][SerializeField]
-    private float circlingDistance = 12;
 
     private Animator _animator;
     public bool facingRight, facingUp, facingDown;
 
     private SpriteRenderer _headRenderer;
     private SpriteRenderer _torsoRenderer;
-    
+ 
     [Space(40)]
     [Header("Body Parts")]
     public GameObject Head;
@@ -78,14 +73,11 @@ public class EnemyAI : MonoBehaviour
     
     public float switchMargin = 0.15f;
     public bool enemyHorizontal = true;
-    
-    
 
     public enum AIType
     {
         Rusher, // Chases the player.
         Shooter, // Shoots the player at a certain distance.
-        Flanker // Circles around the player, occasionally dashes to the player.
     }
 
     public enum ShootingType
@@ -96,6 +88,14 @@ public class EnemyAI : MonoBehaviour
        BURST_FAST
     }
 
+    
+    private bool _startFiring;
+            
+    Vector2 origin = default;
+    Vector2 dir = default;
+    float dist = 0;
+    private bool _isDoingAnAttack;
+    
     void Start()
     {
         _target = GameObject.FindGameObjectWithTag("Player").transform;
@@ -119,6 +119,7 @@ public class EnemyAI : MonoBehaviour
             playerBodyPart[i] = _target.GetChild(i).gameObject;
         }
         
+        /*
         _gun.WeaponSwitching(itemData[Random.Range(0, itemData.Length)]);
         if (_gun.aimPoint != null)
         {
@@ -129,7 +130,8 @@ public class EnemyAI : MonoBehaviour
         {
             aiType = AIType.Rusher;
         }
-        pickrandombodypart = playerBodyPart[Random.Range(0, 2)].transform;
+        */
+        _pickrandombodypart = playerBodyPart[Random.Range(0, 2)].transform;
         
         _slot = Random.insideUnitCircle.normalized * Random.Range(3f, 5f);
         _agent.radius = 1f;
@@ -156,8 +158,9 @@ public class EnemyAI : MonoBehaviour
 
     private bool _isShooting;
     private bool _aimLocked;
-    private Transform pickrandombodypart;
+    private Transform _pickrandombodypart;
     private Vector2 _slot;
+
 
     void Update() // handles enemy type and aiming
     {
@@ -167,24 +170,24 @@ public class EnemyAI : MonoBehaviour
         switch (aiType)
         {
             case AIType.Rusher:
-                RushPlayer();
+                //RushPlayer();
                 break;
             case AIType.Shooter:
                 if (!_isShooting)
                 {
-                    StartCoroutine(ShootThePlayer());
-                    CheckdistancetoPlayer();
+                    //StartCoroutine(ShootThePlayer());
+                    //CheckdistancetoPlayer();
                 }
 
                 break;
-            case AIType.Flanker:
-                FlankPlayer();
-                break;
         }
+
+        TryAttack();
+
 
         if (aiType == AIType.Shooter)
         {
-            direction = (pickrandombodypart.position - transform.position).normalized;
+            direction = (_pickrandombodypart.position - transform.position).normalized;
         }
         else
         {
@@ -192,17 +195,53 @@ public class EnemyAI : MonoBehaviour
         }
         
         angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        if (aiType == AIType.Shooter && pickrandombodypart.name == "Head")
+        if (aiType == AIType.Shooter && _pickrandombodypart.name == "Head")
         {
             angle -= headshotpreference;
         }
-        RotateEnemy();
+       // RotateEnemy();
         
         ApplySeparation();
     }
+
+
+    private float _nextAttackTime;
+    public int attackIndex;
+    
+    
+
+    
+    private void TryAttack()
+    {
+        if (attackPatterns == null || attackPatterns.Length == 0) return;
+        if (Time.time < _nextAttackTime) return;
+
+        Attacks attack = attackPatterns[attackIndex];
+        attackIndex = (attackIndex + 1) % attackPatterns.Length; 
+
+        if (!attack) return;
+
+        _nextAttackTime = Time.time + attack.cooldown;
+        StartCoroutine(PerformAttack(attack));
+    }
+
+
+    
+    private IEnumerator PerformAttack(Attacks attack)
+    {
+        _isDoingAnAttack = true; // keep the field and its check in Update
+        _agent.isStopped = true;
+
+        attack.Execute(transform);
+        yield return new WaitForSeconds(attack.cooldown);
+
+        _agent.isStopped = false;
+        _isDoingAnAttack = false;
+    }
     
     private Quaternion _headRotation;
-    void RotateEnemy()
+    /*
+    void RotateEnemy() // handles enemy directions
     {
         bool horizontal = Mathf.Abs(direction.x) > Mathf.Abs(direction.y);
         Vector3 scale = transform.localScale;
@@ -278,7 +317,7 @@ public class EnemyAI : MonoBehaviour
         if (_agent.remainingDistance <= meleeRange && _meleeTimer <= 0)
         {
             _agent.SetDestination(transform.position);
-            StartCoroutine(_gun.EnemySwingMeleeScript(_target.position));
+            //StartCoroutine(_gun.EnemySwingMeleeScript(_target.position));
             _meleeTimer = meleeCooldown;
         }
         else
@@ -287,11 +326,7 @@ public class EnemyAI : MonoBehaviour
         }
     }
 
-    private bool _startFiring;
-            
-    Vector2 origin = default;
-    Vector2 dir = default;
-    float dist = 0;
+ 
 
     IEnumerator ShootThePlayer()
     {
@@ -300,7 +335,7 @@ public class EnemyAI : MonoBehaviour
 
         
         fireTimer -= Time.deltaTime;
-        if (fireTimer <= 0 && Vector2.Distance(transform.position, _target.position) <= _gun.weaponRange)
+        if (fireTimer <= 0 && Vector2.Distance(transform.position, _target.position) <= _gun.heldGunId.range)
         {
             int burstcounter = 1; // 1 is the default
 
@@ -328,12 +363,12 @@ public class EnemyAI : MonoBehaviour
             }
 
             _agent.SetDestination(transform.position);
-            pickrandombodypart = playerBodyPart[Random.Range(0, 2)].transform;
+            _pickrandombodypart = playerBodyPart[Random.Range(0, 2)].transform;
             if (_magazine > 0)
             {
                 
                 callForPlayerDirection();
-                if (Physics2D.Raycast(origin, dir, dist, _gun.wallMask))
+              //  if (Physics2D.Raycast(origin, dir, dist, _gun.wallMask)) 
                 {
                     _agent.SetDestination(_target.position); 
                     _agent.speed = speed;
@@ -344,14 +379,13 @@ public class EnemyAI : MonoBehaviour
                 for (int i = burstcounter; i > 0; i--)
                 {
                     
-                    float offset = Random.Range(-_gun.spreadAngle + 2, _gun.spreadAngle);
-                    Debug.Log("Aiming at: " + pickrandombodypart.name);
+                    float offset = Random.Range(-_gun.heldGunId.bulletSpread + 2, _gun.heldGunId.bulletSpread);
+                    Debug.Log("Aiming at: " + _pickrandombodypart.name);
                     Vector2 targettedPos = default;
                     
-                    ItemData gun = _gun.currentyHolding;
+                    ItemData gun = _gun.heldGunId;
 
-                    float trackTime     = Mathf.Clamp(gun.fireRate * 3f, 0.3f, 1.5f);   // how long the enemy tracks the player
-                    float telegraphTime = Mathf.Clamp(gun.fireRate * 1.5f * aimingDelay, 0.2f, 0.8f);  // frozen "about to shoot" window
+                    float trackTime     = Mathf.Clamp(gun.fireRate * 1f, 0.3f, 1.5f);   // how long the enemy tracks the player
                     const float sampleInterval = 0.1f;
 
                     int samples = Mathf.Max(1, Mathf.RoundToInt(trackTime / sampleInterval));
@@ -359,21 +393,20 @@ public class EnemyAI : MonoBehaviour
                     for (int v = 0; v < samples; v++)
                     {
                         callForPlayerDirection();
-                        targettedPos = _gun.EnemyDirectionToShoot(pickrandombodypart.position, 1, dist);
+                        //targettedPos = _gun.EnemyDirectionToShoot(_pickrandombodypart.position, 1, dist);
                         yield return new WaitForSeconds(sampleInterval);
                     }
 
                     _aimLocked = true;
-
-                    yield return new WaitForSeconds(telegraphTime);
-                    _gun.EnemyShoot(targettedPos, offset);
+                    
+                   // _gun.EnemyShoot(targettedPos, offset);
                     
                     _startFiring  = true;
 
                     if (_startFiring)
                     {
-                        _gun.animator.Play("Firing");
-                        AudioSource.PlayClipAtPoint(_gun.firingSfx, transform.position, 6f);
+                        _gun.heldGunId.GetComponent<Animator>().Play("Firing");
+                        AudioSource.PlayClipAtPoint(_gun.heldGunId.firingSound, transform.position, 6f);
                     }
 
 
@@ -399,15 +432,15 @@ public class EnemyAI : MonoBehaviour
         _isShooting = false;
     }
 
-    IEnumerator Reloading()
+   IEnumerator Reloading()
     {
-        _gun.animator.Play("Reloading");
+        _gun.heldGunId.GetComponent<Animator>().Play("Reloading");
         while (_gun.animator != null && _gun.animator.GetCurrentAnimatorStateInfo(0).normalizedTime < 1f)
         {
             yield return null;
         }
 
-        _magazine = _gun.maxCapacity;
+        _magazine = _gun.heldGunId.ammoCapacity;}
     }
 
     void CheckdistancetoPlayer()
@@ -423,16 +456,12 @@ public class EnemyAI : MonoBehaviour
         }
     }
     
-    void FlankPlayer()
-    {
-        
-    }
-
+    
     void callForPlayerDirection()
     {
          origin = _gun.aimPoint.position;
-        dir = ((Vector2)pickrandombodypart.position - origin).normalized;
-        dist = Vector2.Distance(origin, pickrandombodypart.position);
+        dir = ((Vector2)_pickrandombodypart.position - origin).normalized;
+        dist = Vector2.Distance(origin, _pickrandombodypart.position);
     }
     
     
@@ -448,4 +477,5 @@ public class EnemyAI : MonoBehaviour
     {
         Gizmos.DrawWireSphere(transform.position, 12 + distanceToDetectPlayer);
     }
+    */
 }

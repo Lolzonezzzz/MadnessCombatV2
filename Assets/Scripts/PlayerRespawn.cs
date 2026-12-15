@@ -39,7 +39,7 @@ public class PlayerRespawn : MonoBehaviour
         {
             if (!_isDead)
             {
-                _health.OnDeath();
+               // _health.OnDeath();
                 _isDead = true;
                 StartCoroutine(Respawn());
             }

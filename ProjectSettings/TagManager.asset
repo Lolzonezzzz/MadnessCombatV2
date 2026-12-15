@@ -17,6 +17,7 @@ TagManager:
   - Chest
   - Weapons
   - LoadingScreen
+  - Aim Point
   layers:
   - Default
   - TransparentFX
