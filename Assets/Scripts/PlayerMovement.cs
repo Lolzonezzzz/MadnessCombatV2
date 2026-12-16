@@ -36,9 +36,9 @@ public class PlayerMovement : MonoBehaviour
     {
         _rb = GetComponent<Rigidbody2D>();
 
-        _animator = GetComponent<Animator>();
-        _playerDirection = GetComponent<PlayerDirection>();
-        _playSound =  GetComponent<playSound>();
+        _animator = GetComponentInChildren<Animator>();
+        _playerDirection = GetComponentInChildren<PlayerDirection>();
+        _playSound =  GetComponentInChildren<playSound>();
         
     }
 

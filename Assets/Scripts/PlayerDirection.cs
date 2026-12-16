@@ -33,7 +33,7 @@ public class PlayerDirection : MonoBehaviour
     public bool IsHorizontal => _isHorizontal;
     void Start()
     {
-        _movementScript = GetComponent<PlayerMovement>();
+        _movementScript = GetComponentInParent<PlayerMovement>();
         _animator = GetComponent<Animator>();
         _mainCamera = Camera.main;
         _headRenderer = Head.GetComponent<SpriteRenderer>();

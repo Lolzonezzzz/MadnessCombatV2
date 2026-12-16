@@ -13,7 +13,7 @@ public class Inventory : MonoBehaviour
 
     void Start()
     {
-        _gunManagement = gameObject.GetComponentInChildren<GunManagement>();
+        _gunManagement = gameObject.transform.parent.GetComponentInChildren<GunManagement>();
     }
 
     public void EquipNew()

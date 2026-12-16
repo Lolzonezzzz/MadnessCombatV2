@@ -750,9 +750,9 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8111357030720605686}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0.0070336517, w: 0.99997526}
-  m_LocalPosition: {x: -1.1963689, y: -0.29773498, z: 0}
-  m_LocalScale: {x: -1.23, y: 1.23, z: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 15.56, y: -5.69, z: 0}
+  m_LocalScale: {x: 1.23, y: 1.23, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3179711306413227814}
@@ -760,7 +760,7 @@ Transform:
   - {fileID: 8368235442047581431}
   - {fileID: 8307483682064621563}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0.806}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &5919882509785352211
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -829,7 +829,7 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
   m_CollisionDetection: 0
   m_Constraints: 4

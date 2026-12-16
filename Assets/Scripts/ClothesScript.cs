@@ -58,7 +58,7 @@ public class ClothesScript : MonoBehaviour
     private void Start()
     {
         _playerDirection = GetComponent<PlayerDirection>();
-        _playerMovement = GetComponent<PlayerMovement>();
+        _playerMovement = GetComponentInParent<PlayerMovement>();
         _enemyAI = GetComponent<EnemyAI>();
         
         
