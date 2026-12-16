@@ -24,5 +24,7 @@ public class ItemPickUp : MonoBehaviour
                 hand.SetActive(false);
             }
         }
+        
+        // add the mouse hovering
     }
 }

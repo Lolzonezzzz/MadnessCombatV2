@@ -1,4 +1,7 @@
+using System;
 using UnityEngine;
+using UnityEngine.EventSystems;
+
 [DefaultExecutionOrder(100)]
 public class PlayerDirection : MonoBehaviour
 {
@@ -121,6 +124,19 @@ public class PlayerDirection : MonoBehaviour
         
         
         
+    }
+    
+    void UpdateCursor()
+    {
+        bool overUI = EventSystem.current != null && EventSystem.current.IsPointerOverGameObject();
+
+        Cursor.lockState = CursorLockMode.Confined; // stays in the window, mousePosition keeps working
+        Cursor.visible = overUI;                    // only show the system cursor over menus/buttons
+    }
+
+    private void Update()
+    {
+        UpdateCursor();
     }
 
     private void SetFlip(bool flip)

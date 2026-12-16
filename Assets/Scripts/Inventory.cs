@@ -21,7 +21,7 @@ public class Inventory : MonoBehaviour
         if (items.Count > 0)
         {
             itemCount = items.Count - 1;
-            _gunManagement.SwitchWeapon(items[itemCount]);
+            StartCoroutine(_gunManagement.SwitchWeapon(items[itemCount]));
         }
     }
 
@@ -34,13 +34,13 @@ public class Inventory : MonoBehaviour
         if (scroll > 0)
         {
             itemCount = (itemCount + 1) % items.Count;
-            _gunManagement.SwitchWeapon(items[itemCount]);
+            StartCoroutine(_gunManagement.SwitchWeapon(items[itemCount]));
         }
         else if (scroll < 0)
         {
             itemCount--;
             if (itemCount < 0) itemCount = items.Count - 1;
-            _gunManagement.SwitchWeapon(items[itemCount]);
+            StartCoroutine(_gunManagement.SwitchWeapon(items[itemCount]));
         }
     }
 

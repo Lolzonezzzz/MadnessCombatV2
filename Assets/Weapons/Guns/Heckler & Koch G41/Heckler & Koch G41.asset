@@ -16,7 +16,7 @@ MonoBehaviour:
   weaponTypes: 1
   damage: 16
   range: 100
-  fireRate: 0.12
+  fireRate: 0.06
   bulletSpeed: 20
   bulletPirecing: 1
   statusEffectOnHit: 0
@@ -39,6 +39,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: f9b5840479f0ea7ed9da56585a839b4d, type: 3}
   - {fileID: 8300000, guid: cb0d557d7da07674f83457d94d46e7ad, type: 3}
   hasMultipleFiringAnim: 1
-  height: 1
-  width: 1
-  rotating: 1
+  holdOffset: {x: 0, y: 0, z: 0}

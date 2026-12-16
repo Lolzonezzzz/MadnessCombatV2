@@ -12,22 +12,24 @@
   <component name="ChangeListManager">
     <list default="true" id="c552b08f-9d67-473b-add4-69dec5e6721e" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Player/Player.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Player/Player.prefab.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Player/MainCanvas.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Player/MainCanvas.prefab" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ClothesScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ClothesScript.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CrosshairScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CrosshairScript.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Inventory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Inventory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ItemData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ItemData.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ItemPickUp1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ItemPickUp1.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerDirection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerDirection.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerMovement.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Equip.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Equip.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Firing1.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Firing1.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Idle.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Idle.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Reloading.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Reloading.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Idle.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Idle.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Heckler &amp; Koch G41.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Heckler &amp; Koch G41.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Prefabs/Heckler &amp; Koch G41.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Prefabs/Heckler &amp; Koch G41.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Idle.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Idle.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Remington 870.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Remington 870.controller" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Remington 870.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Remington 870.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Firing.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Firing.anim" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Reloading.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Reloading.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Remington 870.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Remington 870.asset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Prefabs/Pistol.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Prefabs/Pistol.prefab" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -63,61 +65,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="7.026664306016622E-27" />
-      <entry key="MS500" value="7.185365530808283E-6" />
-      <entry key="S2" value="0.08304866909784743" />
-      <entry key="S5" value="0.5578604235849434" />
-      <entry key="S10" value="1.0555315834695822" />
-      <entry key="S30" value="1.6161287025310813" />
-      <entry key="S60" value="1.81522542644359" />
-      <entry key="M2" value="2.1486019639467426" />
-      <entry key="M5" value="4.2294018358439285" />
-      <entry key="M10" value="10.456624420864951" />
-      <entry key="M15" value="16.736137258799015" />
-      <entry key="M30" value="32.79619121883987" />
-      <entry key="H1" value="62.43690496889581" />
-      <entry key="H2" value="135.0023726013383" />
-      <entry key="H4" value="312.747885487511" />
-      <entry key="D1" value="1296.5680102569715" />
-      <entry key="W1" value="2318.362485504241" />
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="1.1018745425015715E-84" />
+      <entry key="S2" value="1.0245497261602737E-21" />
+      <entry key="S5" value="4.022395180540887E-9" />
+      <entry key="S10" value="6.499789220091119E-5" />
+      <entry key="S30" value="0.05372627637270736" />
+      <entry key="S60" value="0.38079434951183866" />
+      <entry key="M2" value="1.8845332910660206" />
+      <entry key="M5" value="11.66389021559159" />
+      <entry key="M10" value="28.933024221883112" />
+      <entry key="M15" value="46.786770424854325" />
+      <entry key="M30" value="110.41843514669452" />
+      <entry key="H1" value="222.57364103801717" />
+      <entry key="H2" value="365.1408926687592" />
+      <entry key="H4" value="564.4109503596965" />
+      <entry key="D1" value="1708.529562367106" />
+      <entry key="W1" value="2968.293924073372" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.000165050252122" />
-      <entry key="S2" value="1.178012399856795" />
-      <entry key="S5" value="1.7551390074842794" />
-      <entry key="S10" value="2.227612473529847" />
-      <entry key="S30" value="2.6993102415266703" />
-      <entry key="S60" value="2.8491927918920874" />
-      <entry key="M2" value="3.065353784359251" />
-      <entry key="M5" value="4.422579369736357" />
-      <entry key="M10" value="7.966761020697158" />
-      <entry key="M15" value="11.676290419208186" />
-      <entry key="M30" value="22.257915818543996" />
-      <entry key="H1" value="42.754551860233974" />
-      <entry key="H2" value="82.39853603503776" />
-      <entry key="H4" value="163.4618678552516" />
-      <entry key="D1" value="590.7063484929502" />
-      <entry key="W1" value="1002.8800012928971" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.0" />
+      <entry key="S5" value="1.0000000171948322" />
+      <entry key="S10" value="1.0001943174829895" />
+      <entry key="S30" value="1.134552022163205" />
+      <entry key="S60" value="1.8473221875081256" />
+      <entry key="M2" value="4.094128152836819" />
+      <entry key="M5" value="12.308720934652136" />
+      <entry key="M10" value="22.21314510429457" />
+      <entry key="M15" value="30.33990823149422" />
+      <entry key="M30" value="55.42221471406945" />
+      <entry key="H1" value="99.18105804597802" />
+      <entry key="H2" value="162.60037262923112" />
+      <entry key="H4" value="264.64301281946115" />
+      <entry key="D1" value="807.2028298535897" />
+      <entry key="W1" value="1338.1424796309636" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="9.813198710510758E-18" />
-      <entry key="MS500" value="4.4916938822412805E-4" />
-      <entry key="S2" value="0.32574992168545286" />
-      <entry key="S5" value="1.5720181552503885" />
-      <entry key="S10" value="2.767835282898695" />
-      <entry key="S30" value="4.093088213288585" />
-      <entry key="S60" value="4.544541229885508" />
-      <entry key="M2" value="5.14679275042824" />
-      <entry key="M5" value="8.610611085503445" />
-      <entry key="M10" value="18.385864067314333" />
-      <entry key="M15" value="28.37458621956354" />
-      <entry key="M30" value="55.00835632984324" />
-      <entry key="H1" value="105.1371722316309" />
-      <entry key="H2" value="217.34758631269776" />
-      <entry key="H4" value="476.16208821409066" />
-      <entry key="D1" value="1887.2507795959743" />
-      <entry key="W1" value="3321.236910004036" />
+      <entry key="MS100" value="1.0715064054397562E-5" />
+      <entry key="MS500" value="0.10139089444713034" />
+      <entry key="S2" value="0.5642866016765106" />
+      <entry key="S5" value="0.7954262252346332" />
+      <entry key="S10" value="0.8921104204447163" />
+      <entry key="S30" value="1.1470838845753812" />
+      <entry key="S60" value="2.1956519467072857" />
+      <entry key="M2" value="5.933425065741827" />
+      <entry key="M5" value="23.899516522749394" />
+      <entry key="M10" value="51.07541322768529" />
+      <entry key="M15" value="77.0615079558039" />
+      <entry key="M30" value="165.78147340953063" />
+      <entry key="H1" value="321.7023482204307" />
+      <entry key="H2" value="527.6964443088572" />
+      <entry key="H4" value="829.0121350533631" />
+      <entry key="D1" value="2515.7059709552973" />
+      <entry key="W1" value="4306.429807243414" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">

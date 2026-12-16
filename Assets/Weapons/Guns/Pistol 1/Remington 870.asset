@@ -20,6 +20,7 @@ MonoBehaviour:
   bulletSpeed: 25
   bulletPirecing: 1
   statusEffectOnHit: 0
+  crosshairs: 1
   statusEffectCooldown: 0
   burstCount: 1
   bulletsPerShot: 8
@@ -39,6 +40,4 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 55163f3b3c8abb74eb565fd57f34cb6e, type: 3}
   - {fileID: 8300000, guid: 9f8af9d91301fdb4c957a9f2b3c3a26e, type: 3}
   hasMultipleFiringAnim: 0
-  height: 1
-  width: 1
-  rotating: 1
+  holdOffset: {x: 0, y: 0, z: 0}

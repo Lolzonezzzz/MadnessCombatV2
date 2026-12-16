@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.UI;
 
 public class CrosshairScript : MonoBehaviour
 {
@@ -8,7 +9,7 @@ public class CrosshairScript : MonoBehaviour
 
     public float margin;
 
-    public RectTransform Top, Bottom, Left, Right, Center;
+    public RectTransform Top, Bottom, Left, Right, Center, SpreadCenter, CircleRadius;
 
     private Camera _mainCamera;
     private GunManagement _gunManagement;
@@ -39,7 +40,7 @@ public class CrosshairScript : MonoBehaviour
         Vector2 center = Vector2.zero;
         if (Center != null)
             center = Center.localPosition;
-
+        
         Vector2 top = Top.localPosition;
         top.y = Mathf.Lerp(top.y, center.y + target, t);
         Top.localPosition = top;
@@ -55,6 +56,8 @@ public class CrosshairScript : MonoBehaviour
         Vector2 right = Right.localPosition;
         right.x = Mathf.Lerp(right.x, center.x + target, t);
         Right.localPosition = right;
+        
+
     }
 
     void FixedUpdate()
@@ -67,15 +70,54 @@ public class CrosshairScript : MonoBehaviour
             -_mainCamera.transform.position.z));
 
         transform.position = mouseWorld;
+        
+        if (!_gunManagement.heldGunId) return;
+        switch (_gunManagement.heldGunId.crosshairs)
+        {
+            case ItemData.Crosshairs.Circle:
+                UpdateCircleRadius();
+                CircleRadius.GetComponent<Image>().enabled = true;
+                Top.GetComponent<RawImage>().enabled = false;
+                Bottom.GetComponent<RawImage>().enabled = false;
+                Left.GetComponent<RawImage>().enabled = false;
+                Right.GetComponent<RawImage>().enabled = false;
+                SpreadCenter.GetComponent<RawImage>().enabled = false;
+                break;
+            case ItemData.Crosshairs.Cross:
+                UpdateSpreadCenter();
+                CircleRadius.GetComponent<Image>().enabled = false;
+                Top.GetComponent<RawImage>().enabled = true;
+                Bottom.GetComponent<RawImage>().enabled = true;
+                Left.GetComponent<RawImage>().enabled = true;
+                Right.GetComponent<RawImage>().enabled = true;
+                SpreadCenter.GetComponent<RawImage>().enabled = true;
+                break;
+        }
     }
 
     private void FindGunManagement()
     {
         GameObject player = GameObject.FindWithTag("Player");
         if (player != null)
-            _gunManagement = player.GetComponentInChildren<GunManagement>();
+            _gunManagement = player.transform.parent.GetComponentInChildren<GunManagement>();
     }
 
+
+    float GetCanvasUnitsForAngle(float angleDegrees) // calculates the distance from the camera and multiplies the value by it as well
+    {
+        Vector2 muzzleScreen = _mainCamera.WorldToScreenPoint(_gunManagement.aimPoint.transform.position);
+        float distancePixels = Vector2.Distance(muzzleScreen, Input.mousePosition);
+        float gapPixels = Mathf.Tan(angleDegrees * Mathf.Deg2Rad) * distancePixels;
+
+        // Canvas units are pixels divided by the CanvasScaler scale factor.
+        float canvasScale = _canvas != null ? _canvas.scaleFactor : 1f;
+        if (canvasScale <= 0f)
+            canvasScale = 1f;
+
+        return gapPixels / canvasScale;
+    }
+        
+    
     /// <summary>
     /// Half the width of the weapon's bullet cone at the mouse, in canvas units.
     /// The item data's spread is an angle in degrees, so the on-screen gap is
@@ -92,16 +134,26 @@ public class CrosshairScript : MonoBehaviour
         float spread = _gunManagement.heldGunId.bulletSpread;
         if (spread <= 0f)
             return 0f;
+        return GetCanvasUnitsForAngle(spread);
+    }
 
-        Vector2 muzzleScreen = _mainCamera.WorldToScreenPoint(_gunManagement.aimPoint.transform.position);
-        float distancePixels = Vector2.Distance(muzzleScreen, Input.mousePosition);
-        float gapPixels = Mathf.Tan(spread * Mathf.Deg2Rad) * distancePixels;
+    void UpdateSpreadCenter()
+    {
+        if (SpreadCenter == null || _gunManagement == null) return;
 
-        // Canvas units are pixels divided by the CanvasScaler scale factor.
-        float canvasScale = _canvas != null ? _canvas.scaleFactor : 1f;
-        if (canvasScale <= 0f)
-            canvasScale = 1f;
+        float signedAngle = Mathf.DeltaAngle(0f, _gunManagement.finalSpreadAngle);
 
-        return gapPixels / canvasScale;
+        float offset = GetCanvasUnitsForAngle(signedAngle);
+        SpreadCenter.localPosition = new Vector2(0f, offset);
+    }
+
+    void UpdateCircleRadius()
+    {
+        if (CircleRadius == null || _gunManagement == null) return;
+
+        float spread = _gunManagement.heldGunId.bulletSpread;
+        float finalSpread = GetCanvasUnitsForAngle(spread + 2);
+        print(finalSpread);
+        CircleRadius.sizeDelta = new Vector2(finalSpread, finalSpread);
     }
 }

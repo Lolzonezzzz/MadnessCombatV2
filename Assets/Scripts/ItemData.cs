@@ -16,6 +16,7 @@ public class ItemData : ScriptableObject
     public float bulletSpeed = 20;
     public int bulletPirecing = 1;
     public StatusEffects statusEffectOnHit;
+    public Crosshairs crosshairs;
     public int statusEffectCooldown;
     public int burstCount = 1;
     
@@ -39,11 +40,7 @@ public class ItemData : ScriptableObject
     public AudioClip firingSound;
     public AudioClip[] reloadSound;
     public bool hasMultipleFiringAnim;
-
-    [Header("Tetris Inventory Stats")] 
-    public int height;
-    public int width;
-    public bool rotating = true;
+    public Vector3 holdOffset;
     
     public enum StatusEffects
     {
@@ -62,6 +59,12 @@ public class ItemData : ScriptableObject
         Fear_I,
         Fear_II,
         Fear_III,
+    }
+
+    public enum Crosshairs
+    {
+        Cross,
+        Circle
     }
 
     public enum Rarity
