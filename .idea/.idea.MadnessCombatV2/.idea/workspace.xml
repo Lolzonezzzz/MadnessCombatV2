@@ -13,24 +13,9 @@
     <list default="true" id="c552b08f-9d67-473b-add4-69dec5e6721e" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Player/MainCanvas.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Player/MainCanvas.prefab" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Player/Player 1.prefab" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Player/Player 1.prefab.meta" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/CrosshairScript.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/CrosshairScript.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Inventory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Inventory.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ItemData.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ItemData.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ItemPickUp1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ItemPickUp1.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerDirection.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerDirection.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/PlayerMovement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/PlayerMovement.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Idle.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Idle.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Heckler &amp; Koch G41.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Heckler &amp; Koch G41.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Prefabs/Heckler &amp; Koch G41.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Prefabs/Heckler &amp; Koch G41.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Idle.anim" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Idle.anim.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Remington 870.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Remington 870.controller" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Remington 870.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Prefabs/Remington 870.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Remington 870.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Remington 870.asset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Prefabs/Pistol.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Prefabs/Pistol.prefab" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
