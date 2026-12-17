@@ -12,10 +12,10 @@
   <component name="ChangeListManager">
     <list default="true" id="c552b08f-9d67-473b-add4-69dec5e6721e" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Player/MainCanvas.prefab" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Player/MainCanvas.prefab" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Player/Player 1.prefab" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Player/Player 1.prefab.meta" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scenes/TestRoom.unity" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/Inventory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Inventory.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ItemPickUp1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ItemPickUp1.cs" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Heckler &amp; Koch G41.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Heckler &amp; Koch G41.controller" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,61 +50,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="1.1018745425015715E-84" />
-      <entry key="S2" value="1.0245497261602737E-21" />
-      <entry key="S5" value="4.022395180540887E-9" />
-      <entry key="S10" value="6.499789220091119E-5" />
-      <entry key="S30" value="0.05372627637270736" />
-      <entry key="S60" value="0.38079434951183866" />
-      <entry key="M2" value="1.8845332910660206" />
-      <entry key="M5" value="11.66389021559159" />
-      <entry key="M10" value="28.933024221883112" />
-      <entry key="M15" value="46.786770424854325" />
-      <entry key="M30" value="110.41843514669452" />
-      <entry key="H1" value="222.57364103801717" />
-      <entry key="H2" value="365.1408926687592" />
-      <entry key="H4" value="564.4109503596965" />
-      <entry key="D1" value="1708.529562367106" />
-      <entry key="W1" value="2968.293924073372" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="1.0" />
       <entry key="MS500" value="1.0" />
       <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0000000171948322" />
-      <entry key="S10" value="1.0001943174829895" />
-      <entry key="S30" value="1.134552022163205" />
-      <entry key="S60" value="1.8473221875081256" />
-      <entry key="M2" value="4.094128152836819" />
-      <entry key="M5" value="12.308720934652136" />
-      <entry key="M10" value="22.21314510429457" />
-      <entry key="M15" value="30.33990823149422" />
-      <entry key="M30" value="55.42221471406945" />
-      <entry key="H1" value="99.18105804597802" />
-      <entry key="H2" value="162.60037262923112" />
-      <entry key="H4" value="264.64301281946115" />
-      <entry key="D1" value="807.2028298535897" />
-      <entry key="W1" value="1338.1424796309636" />
+      <entry key="S5" value="1.0" />
+      <entry key="S10" value="1.0" />
+      <entry key="S30" value="1.0" />
+      <entry key="S60" value="1.0000000042799193" />
+      <entry key="M2" value="1.0002705819357933" />
+      <entry key="M5" value="1.28436718112934" />
+      <entry key="M10" value="5.185337033647521" />
+      <entry key="M15" value="13.486517539284973" />
+      <entry key="M30" value="55.17482445705847" />
+      <entry key="H1" value="156.58664403822183" />
+      <entry key="H2" value="312.55189313473744" />
+      <entry key="H4" value="531.4162283986678" />
+      <entry key="D1" value="1713.569390528844" />
+      <entry key="W1" value="3003.3658301983414" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="0.0" />
+      <entry key="MS500" value="0.0" />
+      <entry key="S2" value="8.529873729174979E-290" />
+      <entry key="S5" value="3.5418139219893145E-116" />
+      <entry key="S10" value="2.805619848084218E-58" />
+      <entry key="S30" value="1.556113073592196E-19" />
+      <entry key="S60" value="1.0132728146719486E-9" />
+      <entry key="M2" value="1.0590247135603903E-4" />
+      <entry key="M5" value="0.16875374470240148" />
+      <entry key="M10" value="2.8727605776809804" />
+      <entry key="M15" value="8.418663381615346" />
+      <entry key="M30" value="31.128767756055545" />
+      <entry key="H1" value="77.46447432594536" />
+      <entry key="H2" value="149.18338241835116" />
+      <entry key="H4" value="259.6119934074107" />
+      <entry key="D1" value="821.0700588318709" />
+      <entry key="W1" value="1366.6276635554125" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0715064054397562E-5" />
-      <entry key="MS500" value="0.10139089444713034" />
-      <entry key="S2" value="0.5642866016765106" />
-      <entry key="S5" value="0.7954262252346332" />
-      <entry key="S10" value="0.8921104204447163" />
-      <entry key="S30" value="1.1470838845753812" />
-      <entry key="S60" value="2.1956519467072857" />
-      <entry key="M2" value="5.933425065741827" />
-      <entry key="M5" value="23.899516522749394" />
-      <entry key="M10" value="51.07541322768529" />
-      <entry key="M15" value="77.0615079558039" />
-      <entry key="M30" value="165.78147340953063" />
-      <entry key="H1" value="321.7023482204307" />
-      <entry key="H2" value="527.6964443088572" />
-      <entry key="H4" value="829.0121350533631" />
-      <entry key="D1" value="2515.7059709552973" />
-      <entry key="W1" value="4306.429807243414" />
+      <entry key="MS100" value="9.263571810875285E-6" />
+      <entry key="MS500" value="0.09848173575616828" />
+      <entry key="S2" value="0.560194607097088" />
+      <entry key="S5" value="0.7931139148344355" />
+      <entry key="S10" value="0.8905694329104472" />
+      <entry key="S30" value="0.9621052730456708" />
+      <entry key="S60" value="0.9808696566179014" />
+      <entry key="M2" value="0.9907617534441681" />
+      <entry key="M5" value="1.4473327802182498" />
+      <entry key="M10" value="8.041558685554639" />
+      <entry key="M15" value="21.87726096410147" />
+      <entry key="M30" value="86.2593139414915" />
+      <entry key="H1" value="234.00166681601885" />
+      <entry key="H2" value="461.6891412359999" />
+      <entry key="H4" value="790.9849883918528" />
+      <entry key="D1" value="2534.6123800783266" />
+      <entry key="W1" value="4369.986737109327" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -149,7 +149,7 @@
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/2022.3.62f3/Editor/Unity" />
+      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/2022.3.62f3/Editor/unityhub-unity-editor-2022.3.62f3" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath $PROJECT_DIR$ -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -179,7 +179,7 @@
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/2022.3.62f3/Editor/Unity" />
+      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/2022.3.62f3/Editor/unityhub-unity-editor-2022.3.62f3" />
       <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath $PROJECT_DIR$ -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="PASS_PARENT_ENVS" value="1" />

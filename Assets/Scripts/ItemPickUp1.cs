@@ -10,7 +10,7 @@ public class ItemPickUp : MonoBehaviour
         if (inventoryUI == null) return;
         inventoryUI.items.Add(itemData);
         inventoryUI.ammo.Add(itemData.ammoCapacity);
-        inventoryUI.ammoreserve.Add(itemData.currentAmmoReserve);
+        inventoryUI.ammoreserve += (itemData.currentAmmoReserve);
         inventoryUI.EquipNew();
         Destroy(gameObject);
     }

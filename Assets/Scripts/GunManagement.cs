@@ -30,7 +30,7 @@ public class GunManagement : MonoBehaviour
     
     private void Update()
     {
-        StartCoroutine(FireWeapon());
+        StartCoroutine(HamdleInputs());
 
     }
 
@@ -52,7 +52,7 @@ public class GunManagement : MonoBehaviour
         }
     }
     
-    IEnumerator FireWeapon()
+    IEnumerator HamdleInputs()
     {
         if (Input.GetMouseButton(0) && _canUseWeapon && aimPoint)
         {
@@ -72,6 +72,11 @@ public class GunManagement : MonoBehaviour
             }
             yield return new WaitForSeconds(heldGunId.fireRate);
             _canUseWeapon = true;
+        }
+
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            StartCoroutine(Reloading());
         }
     }
 
@@ -135,6 +140,27 @@ public class GunManagement : MonoBehaviour
         }
         
         transform.localScale = localScale;
+    }
+
+    IEnumerator Reloading()
+    {
+        _gunAnimator.Play("Reloading");
+        yield return StartCoroutine(CheckGunAnimationStatus("Reloading"));
+        Inventory inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<Inventory>();
+        if (inventory != null)
+        {
+            if (inventory.ammo[inventory.itemCount] < heldGunId.ammoCapacity && inventory.ammo[inventory.itemCount] > 0)
+            {
+                inventory.ammoreserve-= inventory.ammo[inventory.itemCount];
+                inventory.ammo[inventory.itemCount] = heldGunId.ammoCapacity;
+            }
+            else if (inventory.ammo[inventory.itemCount] == 0)
+            {
+                inventory.ammo[inventory.itemCount] = heldGunId.ammoCapacity;
+                inventory.ammoreserve -= heldGunId.ammoCapacity;
+            }
+        }
+
     }
 
 

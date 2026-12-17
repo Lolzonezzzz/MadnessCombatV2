@@ -6,7 +6,7 @@ public class Inventory : MonoBehaviour
 {
     public List<ItemData> items = new List<ItemData>();
     public List<int> ammo = new List<int>();
-    public List<int> ammoreserve = new List<int>();
+    public int ammoreserve;
 
     private GunManagement _gunManagement;
     public int itemCount = 0;
@@ -48,7 +48,7 @@ public class Inventory : MonoBehaviour
     {
         items.Add(item);
         ammo.Add(items.Capacity);
-        ammoreserve.Add(item.ammoCapacity + item.ammoCapacity / 2);
+        ammoreserve += (item.ammoCapacity + item.ammoCapacity / 2);
         EquipNew();
     }
 }
