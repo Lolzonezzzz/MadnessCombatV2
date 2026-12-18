@@ -14,8 +14,14 @@
       <change beforePath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.MadnessCombatV2/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/GunManagement.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Scripts/Inventory.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/Inventory.cs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Assets/Scripts/ItemPickUp1.cs" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Scripts/ItemPickUp1.cs" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Heckler &amp; Koch G41.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/Heckler &amp; Koch G41.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/SemiReload.anim" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Animation/SemiReload.anim.meta" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Heckler &amp; Koch G41.asset" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Heckler &amp; Koch G41/Heckler &amp; Koch G41.asset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Remington 870.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol 1/Animation/Remington 870.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Pistol.controller" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/Pistol.controller" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/SemiReloading.anim" beforeDir="false" afterPath="$PROJECT_DIR$/Assets/Weapons/Guns/Pistol/Animation/SemiReloading.anim" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" beforeDir="false" afterPath="$PROJECT_DIR$/ProjectSettings/TagManager.asset" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -50,61 +56,61 @@
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.0" />
-      <entry key="S5" value="1.0" />
-      <entry key="S10" value="1.0" />
-      <entry key="S30" value="1.0" />
-      <entry key="S60" value="1.0000000042799193" />
-      <entry key="M2" value="1.0002705819357933" />
-      <entry key="M5" value="1.28436718112934" />
-      <entry key="M10" value="5.185337033647521" />
-      <entry key="M15" value="13.486517539284973" />
-      <entry key="M30" value="55.17482445705847" />
-      <entry key="H1" value="156.58664403822183" />
-      <entry key="H2" value="312.55189313473744" />
-      <entry key="H4" value="531.4162283986678" />
-      <entry key="D1" value="1713.569390528844" />
-      <entry key="W1" value="3003.3658301983414" />
-    </decayedCancelled>
-    <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="8.529873729174979E-290" />
-      <entry key="S5" value="3.5418139219893145E-116" />
-      <entry key="S10" value="2.805619848084218E-58" />
-      <entry key="S30" value="1.556113073592196E-19" />
-      <entry key="S60" value="1.0132728146719486E-9" />
-      <entry key="M2" value="1.0590247135603903E-4" />
-      <entry key="M5" value="0.16875374470240148" />
-      <entry key="M10" value="2.8727605776809804" />
-      <entry key="M15" value="8.418663381615346" />
-      <entry key="M30" value="31.128767756055545" />
-      <entry key="H1" value="77.46447432594536" />
-      <entry key="H2" value="149.18338241835116" />
-      <entry key="H4" value="259.6119934074107" />
-      <entry key="D1" value="821.0700588318709" />
-      <entry key="W1" value="1366.6276635554125" />
+      <entry key="S2" value="3.1449636664914194E-248" />
+      <entry key="S5" value="1.8887867044658187E-99" />
+      <entry key="S10" value="7.502128018389839E-50" />
+      <entry key="S30" value="8.766565661056877E-17" />
+      <entry key="S60" value="1.6297271275416284E-8" />
+      <entry key="M2" value="2.4368317469864045E-4" />
+      <entry key="M5" value="0.13028438968393094" />
+      <entry key="M10" value="1.8397789445079253" />
+      <entry key="M15" value="5.443694826326169" />
+      <entry key="M30" value="24.62495100337871" />
+      <entry key="H1" value="91.62366940771558" />
+      <entry key="H2" value="237.316259912272" />
+      <entry key="H4" value="469.02624843334263" />
+      <entry key="D1" value="1702.2093220433615" />
+      <entry key="W1" value="3040.889650264811" />
+    </decayedCancelled>
+    <decayedSelected>
+      <entry key="MS100" value="1.0000000374619178" />
+      <entry key="MS500" value="1.0327128213117054" />
+      <entry key="S2" value="1.4252844468515344" />
+      <entry key="S5" value="1.7103490437102646" />
+      <entry key="S10" value="1.8428220712049872" />
+      <entry key="S30" value="1.9445942553117297" />
+      <entry key="S60" value="1.9719024031340373" />
+      <entry key="M2" value="1.9860860160320488" />
+      <entry key="M5" value="2.107667489240802" />
+      <entry key="M10" value="3.4189382776275834" />
+      <entry key="M15" value="6.161740999261855" />
+      <entry key="M30" value="19.55380653164372" />
+      <entry key="H1" value="56.519319967901204" />
+      <entry key="H2" value="128.88137543974676" />
+      <entry key="H4" value="246.77965774450178" />
+      <entry key="D1" value="836.2051706533786" />
+      <entry key="W1" value="1406.046314860873" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="9.263571810875285E-6" />
-      <entry key="MS500" value="0.09848173575616828" />
-      <entry key="S2" value="0.560194607097088" />
-      <entry key="S5" value="0.7931139148344355" />
-      <entry key="S10" value="0.8905694329104472" />
-      <entry key="S30" value="0.9621052730456708" />
-      <entry key="S60" value="0.9808696566179014" />
-      <entry key="M2" value="0.9907617534441681" />
-      <entry key="M5" value="1.4473327802182498" />
-      <entry key="M10" value="8.041558685554639" />
-      <entry key="M15" value="21.87726096410147" />
-      <entry key="M30" value="86.2593139414915" />
-      <entry key="H1" value="234.00166681601885" />
-      <entry key="H2" value="461.6891412359999" />
-      <entry key="H4" value="790.9849883918528" />
-      <entry key="D1" value="2534.6123800783266" />
-      <entry key="W1" value="4369.986737109327" />
+      <entry key="MS100" value="9.288365598446225E-8" />
+      <entry key="MS500" value="0.039288880055805046" />
+      <entry key="S2" value="0.5336409060609133" />
+      <entry key="S5" value="1.102664191237557" />
+      <entry key="S10" value="1.4663808954446915" />
+      <entry key="S30" value="1.7982623844020826" />
+      <entry key="S60" value="1.8957651625401604" />
+      <entry key="M2" value="1.9474557438361255" />
+      <entry key="M5" value="2.2119872958120776" />
+      <entry key="M10" value="5.197672275330611" />
+      <entry key="M15" value="11.518457353069461" />
+      <entry key="M30" value="44.07131140924027" />
+      <entry key="H1" value="148.04369980246068" />
+      <entry key="H2" value="366.1178729310729" />
+      <entry key="H4" value="715.7429105863572" />
+      <entry key="D1" value="2538.3831459341295" />
+      <entry key="W1" value="4446.9284759930515" />
     </decayedShown>
   </component>
   <component name="ProblemsViewState">
@@ -149,7 +155,7 @@
 }</component>
   <component name="RunManager" selected="Attach to Unity Editor.Attach to Unity Editor">
     <configuration name="Start Unity" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/2022.3.62f3/Editor/unityhub-unity-editor-2022.3.62f3" />
+      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/2022.3.62f3/Editor/Unity" />
       <option name="PROGRAM_PARAMETERS" value="-projectPath $PROJECT_DIR$ -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="PASS_PARENT_ENVS" value="1" />
@@ -179,7 +185,7 @@
       <method v="2" />
     </configuration>
     <configuration name="Unit Tests (batch mode)" type="RunUnityExe" factoryName="Unity Executable">
-      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/2022.3.62f3/Editor/unityhub-unity-editor-2022.3.62f3" />
+      <option name="EXE_PATH" value="$USER_HOME$/Unity/Hub/Editor/2022.3.62f3/Editor/Unity" />
       <option name="PROGRAM_PARAMETERS" value="-runTests -batchmode -projectPath $PROJECT_DIR$ -testResults Logs/results.xml -logFile Logs/Editor.log -testPlatform EditMode -debugCodeOptimization" />
       <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
       <option name="PASS_PARENT_ENVS" value="1" />

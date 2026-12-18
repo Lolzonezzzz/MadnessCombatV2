@@ -54,14 +54,15 @@ public class GunManagement : MonoBehaviour
     
     IEnumerator HamdleInputs()
     {
-        if (Input.GetMouseButton(0) && _canUseWeapon && aimPoint)
+        Inventory inventory =  GameObject.FindGameObjectWithTag("Player").GetComponent<Inventory>();
+        if (Input.GetMouseButton(0) && _canUseWeapon && aimPoint && inventory.ammo[inventory.itemCount] != 0)
         {
             _canUseWeapon = false;
             for (int burst = 0; burst < heldGunId.burstCount; burst++)
             {
                 _gunAnimator.Play("Firing");
                 AudioSource.PlayClipAtPoint(heldGunId.firingSound, transform.position, 5f);
-
+                inventory.ammo[inventory.itemCount]--; 
                 for (int i = 0; i < heldGunId.bulletsPerShot; i++)
                 {
                     CalculateSpread();
@@ -76,6 +77,7 @@ public class GunManagement : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.R))
         {
+            if (inventory.ammoreserve == 0 || inventory.ammo[inventory.itemCount] == heldGunId.ammoCapacity) yield break;
             StartCoroutine(Reloading());
         }
     }
@@ -144,22 +146,37 @@ public class GunManagement : MonoBehaviour
 
     IEnumerator Reloading()
     {
-        _gunAnimator.Play("Reloading");
-        yield return StartCoroutine(CheckGunAnimationStatus("Reloading"));
+        _canUseWeapon = false;
         Inventory inventory = GameObject.FindGameObjectWithTag("Player").GetComponent<Inventory>();
         if (inventory != null)
         {
             if (inventory.ammo[inventory.itemCount] < heldGunId.ammoCapacity && inventory.ammo[inventory.itemCount] > 0)
             {
-                inventory.ammoreserve-= inventory.ammo[inventory.itemCount];
-                inventory.ammo[inventory.itemCount] = heldGunId.ammoCapacity;
+                _gunAnimator.Play("SemiReloading");
+                yield return StartCoroutine(CheckGunAnimationStatus("SemiReloading"));
+                
+                inventory.ammoreserve -= heldGunId.ammoCapacity - inventory.ammo[inventory.itemCount];
+                inventory.ammo[inventory.itemCount] += heldGunId.ammoCapacity - inventory.ammo[inventory.itemCount];
+            }
+            else if (inventory.ammoreserve <= heldGunId.ammoCapacity && inventory.ammo[inventory.itemCount] == 0)
+            {
+                _gunAnimator.Play("SemiReloading");
+                yield return StartCoroutine(CheckGunAnimationStatus("SemiReloading"));
+
+                inventory.ammo[inventory.itemCount] = inventory.ammoreserve;
+                inventory.ammoreserve = 0;
             }
             else if (inventory.ammo[inventory.itemCount] == 0)
             {
+                _gunAnimator.Play("Reloading");
+                yield return StartCoroutine(CheckGunAnimationStatus("Reloading"));
+                
                 inventory.ammo[inventory.itemCount] = heldGunId.ammoCapacity;
                 inventory.ammoreserve -= heldGunId.ammoCapacity;
             }
         }
+
+        _canUseWeapon = true;
 
     }
 
@@ -173,6 +190,8 @@ public class GunManagement : MonoBehaviour
         _canUseWeapon = false;
         if (!weaponPositionPoint) yield break;
         _heldGun = Instantiate(weapon.gunModel, Vector3.zero, Quaternion.identity, weaponPositionPoint);
+        _heldGun.layer = LayerMask.NameToLayer("Gun");
+        _heldGun.tag = "Weapons";
         heldGunId = weapon;
         Transform foundAim = _heldGun.transform.Find("AimPoint");
         if (foundAim != null) aimPoint = foundAim;

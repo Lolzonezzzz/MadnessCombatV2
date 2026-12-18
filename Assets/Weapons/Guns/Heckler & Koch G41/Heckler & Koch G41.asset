@@ -16,10 +16,11 @@ MonoBehaviour:
   weaponTypes: 1
   damage: 16
   range: 100
-  fireRate: 0.06
+  fireRate: 0.04
   bulletSpeed: 20
   bulletPirecing: 1
   statusEffectOnHit: 0
+  crosshairs: 0
   statusEffectCooldown: 0
   burstCount: 1
   bulletsPerShot: 1

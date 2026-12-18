@@ -47,8 +47,8 @@ public class Inventory : MonoBehaviour
     public void AddItem(ItemData item)
     {
         items.Add(item);
-        ammo.Add(items.Capacity);
-        ammoreserve += (item.ammoCapacity + item.ammoCapacity / 2);
+        ammo.Add(item.ammoCapacity);
+        ammoreserve += item.ammoCapacity * 3;
         EquipNew();
     }
 }

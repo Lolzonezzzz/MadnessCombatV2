@@ -18,6 +18,7 @@ TagManager:
   - Weapons
   - LoadingScreen
   - Aim Point
+  - AimPoint
   layers:
   - Default
   - TransparentFX
@@ -37,7 +38,7 @@ TagManager:
   - VeriticalWall
   - HealthParts
   - Box
-  - 
+  - Gun
   - 
   - 
   - 
