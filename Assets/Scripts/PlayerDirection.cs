@@ -31,6 +31,7 @@ public class PlayerDirection : MonoBehaviour
     [SerializeField] private float maxHeadTilt = 50f;
     [SerializeField] private float headTurnSpeed = 18f;
     private float _smoothTilt;
+    
 
     private bool _isHorizontal = true;
     public bool IsHorizontal => _isHorizontal;
@@ -120,10 +121,6 @@ public class PlayerDirection : MonoBehaviour
         // Same result as the old facingRight ? angle : -angle, minus the discontinuities
         float z = (horizontal && !facingRight) ? _smoothTilt - 180f : _smoothTilt;
         Head.transform.localRotation = Quaternion.Euler(0, 0, z);
-        
-        
-        
-        
     }
     
     void UpdateCursor()

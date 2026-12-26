@@ -31,7 +31,7 @@ public class OpenLockerScript : MonoBehaviour
         
         GameObject gunmodel = Instantiate(itemData.gunModel, droppoint.transform.position, Quaternion.identity);
         gunmodel.name = itemData.name;
-        Rigidbody2D rb = gunmodel.GetComponent<Rigidbody2D>();
+        Rigidbody2D rb = gunmodel.AddComponent<Rigidbody2D>();
         
         gunmodel.GetComponent<ItemPickUp>().enabled = true;
         gunmodel.GetComponent<Animator>().enabled = false;
@@ -40,6 +40,7 @@ public class OpenLockerScript : MonoBehaviour
         rb.bodyType = RigidbodyType2D.Dynamic;
         Vector2 dir = Quaternion.identity * Vector2.right;
         rb.AddForce(dir * 15f, ForceMode2D.Impulse);
+        rb.gravityScale = 0f;
         rb.angularVelocity = 720f;
         rb.drag = 4f;         // = linearDamping in Unity 6+
         rb.angularDrag = 3f;

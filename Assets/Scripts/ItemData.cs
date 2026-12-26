@@ -15,6 +15,7 @@ public class ItemData : ScriptableObject
     public float fireRate = 1;
     public float bulletSpeed = 20;
     public int bulletPirecing = 1;
+    public float meleeArc;
     public StatusEffects statusEffectOnHit;
     public Crosshairs crosshairs;
     public int statusEffectCooldown;
@@ -28,8 +29,9 @@ public class ItemData : ScriptableObject
     public int explosionRadius;
     
     [Header("Reload Settings")]
-    public int ammoCapacity = 6;
-    public int currentAmmoReserve = 100;
+    public int ammoCapacity = 0;
+
+    public int MaxCapacity = 6;
     public int gunReloadSpeed = 1;
     
     [Header("Icons,GunModel and Sounds")]

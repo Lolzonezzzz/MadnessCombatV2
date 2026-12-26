@@ -26,8 +26,8 @@ MonoBehaviour:
   bulletsPerShot: 1
   bulletSpread: 8
   explosionRadius: 0
-  ammoCapacity: 30
-  currentAmmoReserve: 100
+  ammoCapacity: 0
+  MaxCapacity: 36
   gunReloadSpeed: 1
   icon: {fileID: 0}
   gunModel: {fileID: 8111357030720605686, guid: 759ce36b6817e6fdda4bcf5b3ebeffd5, type: 3}

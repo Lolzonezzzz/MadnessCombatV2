@@ -13,7 +13,7 @@ public class Inventory : MonoBehaviour
 
     void Start()
     {
-        _gunManagement = gameObject.transform.parent.GetComponentInChildren<GunManagement>();
+        _gunManagement = gameObject.transform.parent.parent.GetComponentInChildren<GunManagement>();
     }
 
     public void EquipNew()
@@ -44,11 +44,26 @@ public class Inventory : MonoBehaviour
         }
     }
 
+    public void RemoveItem()
+    {
+        items.RemoveAt(itemCount);
+        _gunManagement.heldGunId.ammoCapacity = ammo[itemCount];
+        ammo.RemoveAt(itemCount);
+        itemCount--;
+        if (items.Count == 0)
+        {
+            itemCount = 0;
+            return;
+        }
+        if (itemCount < 0) itemCount = items.Count - 1;
+        StartCoroutine(_gunManagement.SwitchWeapon(items[itemCount]));
+    }
+
     public void AddItem(ItemData item)
     {
         items.Add(item);
-        ammo.Add(item.ammoCapacity);
-        ammoreserve += item.ammoCapacity * 3;
+        ammo.Add(item.MaxCapacity);
+        ammoreserve += item.MaxCapacity * 3;
         EquipNew();
     }
 }

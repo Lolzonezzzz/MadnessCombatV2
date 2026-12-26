@@ -20,7 +20,7 @@ public class HealthUIScript : MonoBehaviour, IPointerClickHandler
 
     private void Update()
     {
-        if(_healthScript == null){_healthScript = GameObject.FindWithTag("Player").GetComponent<HealthScript>();}
+        if(_healthScript == null){_healthScript = GameObject.FindWithTag("Player").GetComponentInChildren<HealthScript>();}
 
         switch (bodyPart)
         {

@@ -7,7 +7,7 @@ public class ClothesScript : MonoBehaviour
     private PlayerDirection _playerDirection;
     private PlayerMovement _playerMovement;
 
-    private EnemyAI _enemyAI;
+    private EnemyDirections _enemyDirections;
 
     [Header("Head Accessories")]
     public GameObject head;
@@ -33,8 +33,7 @@ public class ClothesScript : MonoBehaviour
     public GameObject lShoe;
     public GameObject rShoe;
 
-    [Space(4)]
-    [Header("Accessories")]
+    [Space(4)] [Header("Accessories")] 
     public Shoes shoes;
 
     private SpriteRenderer _headRenderer;
@@ -45,21 +44,21 @@ public class ClothesScript : MonoBehaviour
     private SpriteRenderer _leftShoeRenderer;
     private SpriteRenderer _rightShoeRenderer;
 
-    private enum FacingDirection
+    public enum FacingDirection
     {
         Left,
         Right,
         Front,
         Back
     }
-    
+    public FacingDirection facing = FacingDirection.Left;
     
 
     private void Start()
     {
         _playerDirection = GetComponent<PlayerDirection>();
         _playerMovement = GetComponentInParent<PlayerMovement>();
-        _enemyAI = GetComponent<EnemyAI>();
+        _enemyDirections = GetComponentInParent<EnemyDirections>();
         
         
         if (head != null) _headRenderer = head.GetComponent<SpriteRenderer>();
@@ -73,10 +72,7 @@ public class ClothesScript : MonoBehaviour
 
     void LateUpdate()
     {
-        FacingDirection facing = FacingDirection.Left;
         
-        
-
         if (_playerDirection != null)
         {
             if (_playerMovement != null && _playerMovement.IsDashing)
@@ -99,24 +95,21 @@ public class ClothesScript : MonoBehaviour
                     : PlayerMovement.MovementDirection.Down;
             }
         }
-        if (_enemyAI != null)
+        
+        if (_enemyDirections != null)
         {
-            Vector2 dir = _enemyAI.direction;
-            float absX = Mathf.Abs(dir.x);
-            float absY = Mathf.Abs(dir.y);
+            Vector2 dir = _enemyDirections.direction;
 
-            if (_enemyAI.enemyHorizontal && absY > absX * (1f + _enemyAI.switchMargin))
-                _enemyAI.enemyHorizontal = false;
-            else if (!_enemyAI.enemyHorizontal && absX > absY * (1f + _enemyAI.switchMargin))
-                _enemyAI.enemyHorizontal = true;
-
-            if (_enemyAI.enemyHorizontal)
-                facing = dir.x > 0 ? FacingDirection.Right : FacingDirection.Left;
+            if (_enemyDirections.IsHorizontal)
+            {
+                facing = _enemyDirections.facingRight ? FacingDirection.Right : FacingDirection.Left;
+            }
             else
-                facing = dir.y > 0 ? FacingDirection.Back : FacingDirection.Front;
+            {
+                facing = _enemyDirections.facingUp ? FacingDirection.Back : FacingDirection.Front;
+            }
         }
         
-
 
         // Face
         if (faceClothes != null && _faceRenderer != null)
@@ -231,7 +224,7 @@ public class ClothesScript : MonoBehaviour
     [Button]
     void WearClothes()
     {
-        SwitchClothes(FacingDirection.Right);
+        SwitchClothes(facing);
     }
 
     public void DeathPose()

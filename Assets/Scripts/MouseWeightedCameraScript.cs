@@ -16,12 +16,10 @@ public class MouseWeightedCameraScript : MonoBehaviour
 
     private Vector3 _velocity = Vector3.zero;
     private Coroutine _findPlayerCoroutine;
-    private float _cameraZ;                      // Locked Z, set once
+    private float _cameraZ;                     
 
     void Awake()
     {
-        // Singleton: DontDestroyOnLoad camera must not duplicate on scene load.
-        // Without this every scene adds another Main Camera and they fight.
         if (_instance != null && _instance != this)
         {
             Destroy(gameObject);
@@ -34,7 +32,6 @@ public class MouseWeightedCameraScript : MonoBehaviour
     void Start()
     {
         if (_instance != null && _instance != this) return;
-        // Don't crash if the first scene has no Player (menu, loading, etc.)
         GameObject player = GameObject.FindGameObjectWithTag("Player");
         if (player != null)
             target = player.transform;
@@ -53,7 +50,7 @@ public class MouseWeightedCameraScript : MonoBehaviour
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         target = null;
-        _velocity = Vector3.zero;                // Clear momentum between scenes
+        _velocity = Vector3.zero;               
         StartFindingPlayer();
     }
 
@@ -86,7 +83,6 @@ public class MouseWeightedCameraScript : MonoBehaviour
     public void SetTarget(Transform newTarget)
     {
         target = newTarget;
-        // Snap camera to player X/Y, keep our locked Z
         transform.position = new Vector3(target.position.x, target.position.y, _cameraZ);
         _velocity = Vector3.zero;
     }
@@ -94,9 +90,6 @@ public class MouseWeightedCameraScript : MonoBehaviour
     void LateUpdate()
     {
         if (EventSystem.current.IsPointerOverGameObject()){return;}
-        
-        // Re-acquire target if it was destroyed/re-spawned mid-scene
-        // (e.g. FloorScript.CreatePlayer instantiates a new player without a scene load).
         if (!target)
         {
             GameObject player = GameObject.FindGameObjectWithTag("Player");
@@ -106,7 +99,6 @@ public class MouseWeightedCameraScript : MonoBehaviour
                 return;
         }
 
-        // Read player position — only X and Y, so Y-rotation flips don't interfere
         Vector3 playerPos = new Vector3(target.position.x, target.position.y, 0f);
 
         Vector2 mp = Input.mousePosition;
@@ -120,7 +112,6 @@ public class MouseWeightedCameraScript : MonoBehaviour
 
         if (validMouse)
         {
-            // Map screen-space mouse [-1, 1] so offset is stable regardless of camera position
             float halfW = Screen.width * 0.5f;
             float halfH = Screen.height * 0.5f;
             Vector2 mouseDir = new Vector2(
@@ -128,8 +119,7 @@ public class MouseWeightedCameraScript : MonoBehaviour
                 (mp.y - halfH) / halfH
             );
             mouseDir = Vector2.ClampMagnitude(mouseDir, 1f);
-            // Clamp total offset so an insane inspector value (e.g. weight = 12)
-            // can never throw the camera 30+ units into the void.
+
             Vector3 rawOffset = new Vector3(mouseDir.x, mouseDir.y, 0f) * maxOffset * mouseWeight;
             mouseOffset = Vector3.ClampMagnitude(rawOffset, maxOffset);
             
@@ -139,7 +129,7 @@ public class MouseWeightedCameraScript : MonoBehaviour
         Vector3 desiredPosition = new Vector3(
             playerPos.x + mouseOffset.x,
             playerPos.y + mouseOffset.y,
-            _cameraZ                                    // Z never drifts
+            _cameraZ                                   
         );
 
         transform.position = Vector3.SmoothDamp(
@@ -148,8 +138,7 @@ public class MouseWeightedCameraScript : MonoBehaviour
             ref _velocity,
             1f / smoothSpeed
         );
-
-        // Hard-lock Z in case SmoothDamp drifts it by a float epsilon
+        
         transform.position = new Vector3(transform.position.x, transform.position.y, _cameraZ);
         
         

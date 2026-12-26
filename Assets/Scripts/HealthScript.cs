@@ -11,6 +11,7 @@ public class HealthScript : MonoBehaviour
     public float Brainhealth, Headhealth, Bodyhealth, Hearthealth, Lungshealth;
     private float _invincibility;
     private bool _canTakeDamage = true;
+    private Coroutine _hurtRoutine;
     [SerializeField]public bool dashingInvincibility = true; 
 
     GameObject[] _playerBodyPart;
@@ -33,10 +34,14 @@ public class HealthScript : MonoBehaviour
     [HideInInspector] public GameObject lastAttacker;
 
     private EnemyAI _enemyAI;
+    private EnemyDirections _enemyDirections;
+    private int _hurtlayer;
 
     private void Start()
     {
-        _enemyAI = GetComponent<EnemyAI>();
+        _hurtlayer = GetComponent<Animator>().GetLayerIndex("Hurt");
+        _enemyAI = GetComponentInParent<EnemyAI>();
+        _enemyDirections = GetComponentInParent<EnemyDirections>();
 
         if (Brainhealth == 0 || Headhealth == 0 || Bodyhealth == 0 || Hearthealth == 0 || Lungshealth == 0)
         {
@@ -104,27 +109,27 @@ public class HealthScript : MonoBehaviour
             switch (bodypart)
             {
                 case BodyParts.Brain:
-                    GetComponent<Animator>().Play("HeadHurt");
+                    PlayHurt("HeadHurt");
                     brainhealth -= damage;
                     break;
                 case BodyParts.Head:
-                    GetComponent<Animator>().Play("HeadHurt");
+                    PlayHurt("HeadHurt");
                     headhealth -= damage;
                     brainhealth -= (damage / 2);
                     break;
                 case BodyParts.Torso:
-                    GetComponent<Animator>().Play("BodyHurt");
+                    PlayHurt("BodyHurt");
                     bodyhealth -= damage;
                     hearthealth -= (damage / 2.4f);
                     lungshealth -= (damage / 1.4f);
                     break;
                 case BodyParts.Heart:
-                    GetComponent<Animator>().Play("BodyHurt");
+                    PlayHurt("BodyHurt");
                     hearthealth -= damage;
                     hearthealth -= (damage / 2.4f);
                     break;
                 case BodyParts.Lungs:
-                    GetComponent<Animator>().Play("BodyHurt");
+                    PlayHurt("BodyHurt");
                     lungshealth -= damage;
                     break;
             }
@@ -190,6 +195,24 @@ public class HealthScript : MonoBehaviour
         lungshealth = Mathf.Clamp(lungshealth, 0, Lungshealth);
   
     }
+    
+    private void PlayHurt(string state)
+    {
+        if (_hurtRoutine != null) StopCoroutine(_hurtRoutine);
+        _hurtRoutine = StartCoroutine(HurtRoutine(state));
+    }
+
+    private System.Collections.IEnumerator HurtRoutine(string state)
+    {
+        GetComponent<Animator>().SetLayerWeight(_hurtlayer, 1f);
+        GetComponent<Animator>().Play(state, _hurtlayer, 0f);
+        yield return null; // let the Animator enter the state
+
+        while (!GetComponent<Animator>().GetCurrentAnimatorStateInfo(_hurtlayer).IsName("Idle"))
+            yield return null;
+
+        GetComponent<Animator>().SetLayerWeight(_hurtlayer, 0f);
+    }
 
     public bool GetHealth(BodyParts bodypart)
     {
@@ -216,112 +239,4 @@ public class HealthScript : MonoBehaviour
 
         return isOffMax;
     }
-
-
-/*
-    public void OnDeath()
-    {
-        if (_isDead) return;
-        _isDead = true;
-
-        foreach (var joint in GetComponentsInChildren<HingeJoint2D>(true))
-        {
-            joint.enabled = true;
-        }
-
-        foreach (var rb in GetComponentsInChildren<Rigidbody2D>(true))
-        {
-            rb.isKinematic = false;
-            rb.bodyType = RigidbodyType2D.Dynamic;
-            rb.gravityScale = 0;
-            rb.drag = 10f;
-            rb.angularDrag = 10f;
-        }
-
-        GetComponentInChildren<GunManagement>()?.OnDeath();
-
-        foreach (var d in GetComponentsInChildren<Collider2D>(true))
-        {
-            d.isTrigger = false;
-        }
-
-
-        _torso = transform;
-
-        GetComponent<Animator>().enabled = false;
-        GetComponent<ClothesScript>().DeathPose();
-        GetComponent<ClothesScript>().enabled = false;
-
-
-        Rigidbody2D headrb;
-        bool horizontal = false;
-        if (gameObject.CompareTag("Enemy"))
-        {
-            GetComponent<EnemyAI>().enabled = false;
-            GetComponent<Collider2D>().enabled = false;
-            GetComponent<LineRenderer>().enabled = false;
-            horizontal = _enemyAI != null && Mathf.Abs(_enemyAI.direction.x) > Mathf.Abs(_enemyAI.direction.y);
-            headrb = _enemyAI != null && _enemyAI.Head != null
-                ? _enemyAI.Head.GetComponent<Rigidbody2D>()
-                : GetComponentInChildren<Rigidbody2D>();
-            Destroy(GetComponent<NavMeshAgent>());
-            Destroy(GetComponent<Rigidbody2D>());
-        }
-        else
-        {
-            headrb = _playerBodyPart != null && _playerBodyPart.Length > 0 && _playerBodyPart[0] != null
-                ? _playerBodyPart[0].GetComponent<Rigidbody2D>()
-                : GetComponentInChildren<Rigidbody2D>();
-            GetComponent<PlayerMovement>().enabled = false;
-            PlayerDirection playerDirection = gameObject.GetComponent<PlayerDirection>();
-            if (playerDirection != null)
-            {
-                playerDirection.enabled = false;
-                horizontal = Mathf.Abs(playerDirection.direction.x) > Mathf.Abs(playerDirection.direction.y);
-            }
-        }
-
-
-
-
-        GunManagement gunManagement = GetComponentInChildren<GunManagement>();
-        if (gunManagement != null)
-        {
-            gunManagement.hands[0].SetActive(true);
-            gunManagement.hands[1].SetActive(true);
-        }
-
-        if (gunManagement != null)
-            gunManagement.RemoveWeaponOnDeath();
-
-
-        if (headrb != null)
-        {
-            if (horizontal)
-            {
-                bool facingRight = true;
-                if (_enemyAI != null) facingRight = _enemyAI.facingRight;
-                else
-                {
-                    PlayerDirection pd = GetComponent<PlayerDirection>();
-                    // PlayerDirection is disabled above; cached direction still readable.
-                    // Fall back to localScale sign when direction is stale.
-                    if (pd != null) facingRight = pd.direction.x >= 0f;
-                }
-                headrb.AddForce(new Vector2(facingRight ? -knockbackForce.x : knockbackForce.x, 0), ForceMode2D.Impulse);
-            }
-            else
-            {
-                bool facingUp = false;
-                if (_enemyAI != null) facingUp = _enemyAI.facingUp;
-                else
-                {
-                    PlayerDirection pd = GetComponent<PlayerDirection>();
-                    if (pd != null) facingUp = pd.direction.y > 0f;
-                }
-                headrb.AddForce(new Vector2(0, facingUp ? -knockbackForce.x : knockbackForce.x), ForceMode2D.Impulse);
-            }
-        }
-    }
-    */
 }

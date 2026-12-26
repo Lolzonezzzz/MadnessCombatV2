@@ -38,7 +38,7 @@ public class BoxLootBox : MonoBehaviour
                      ItemData itemData = LootTable.GetDrop();
                 
                 GameObject gunmodel = Instantiate(itemData.gunModel, transform.position, Quaternion.identity);
-                Rigidbody2D gunrb = gunmodel.GetComponent<Rigidbody2D>();
+                Rigidbody2D gunrb = gunmodel.AddComponent<Rigidbody2D>();
                 
                 gunrb.bodyType = RigidbodyType2D.Dynamic;
                 gunrb.gravityScale = 0f;

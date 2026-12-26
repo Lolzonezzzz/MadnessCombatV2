@@ -99,7 +99,7 @@ public class CrosshairScript : MonoBehaviour
     {
         GameObject player = GameObject.FindWithTag("Player");
         if (player != null)
-            _gunManagement = player.transform.parent.GetComponentInChildren<GunManagement>();
+            _gunManagement = player.GetComponentInChildren<GunManagement>();
     }
 
 

@@ -20,13 +20,14 @@ MonoBehaviour:
   bulletSpeed: 20
   bulletPirecing: 1
   statusEffectOnHit: 0
+  crosshairs: 0
   statusEffectCooldown: 0
   burstCount: 1
   bulletsPerShot: 1
   bulletSpread: 5
   explosionRadius: 0
   ammoCapacity: 6
-  currentAmmoReserve: 100
+  MaxCapacity: 6
   gunReloadSpeed: 1
   icon: {fileID: 0}
   gunModel: {fileID: 8111357030720605686, guid: ca80dffd56c58f645b2f44a937317c29, type: 3}
@@ -38,6 +39,5 @@ MonoBehaviour:
   - {fileID: 8300000, guid: e051f26dbea6a614e9a2fc9e21b5ea4f, type: 3}
   - {fileID: 8300000, guid: f9b5840479f0ea7ed9da56585a839b4d, type: 3}
   - {fileID: 8300000, guid: cb0d557d7da07674f83457d94d46e7ad, type: 3}
-  height: 1
-  width: 1
-  rotating: 1
+  hasMultipleFiringAnim: 0
+  holdOffset: {x: 0, y: 0, z: 0}

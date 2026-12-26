@@ -116,6 +116,7 @@ Transform:
   m_Children:
   - {fileID: 7580628902182959723}
   - {fileID: 7072350331013618916}
+  - {fileID: 3179711306413227814}
   m_Father: {fileID: 1427681760992005614}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 73.499}
 --- !u!212 &1497236226131648
@@ -680,12 +681,12 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7925674684694818305}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.7, y: 0.89, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_LocalRotation: {x: 0, y: -0, z: 0.5983157, w: -0.80126053}
+  m_LocalPosition: {x: 1.075914, y: 0.40945536, z: 0}
+  m_LocalScale: {x: 1.056183, y: 1.0039438, z: 1.0765257}
   m_ConstrainProportionsScale: 0
   m_Children: []
-  m_Father: {fileID: 1427681760992005614}
+  m_Father: {fileID: 3358982505017191434}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &8111357030720605686
 GameObject:
@@ -697,7 +698,6 @@ GameObject:
   m_Component:
   - component: {fileID: 1427681760992005614}
   - component: {fileID: 5919882509785352211}
-  - component: {fileID: 2837672817059455977}
   - component: {fileID: 4204863491595098720}
   - component: {fileID: 3545437421995397550}
   - component: {fileID: 1481280109099863731}
@@ -727,7 +727,6 @@ Transform:
   - {fileID: 533828648331010846}
   - {fileID: 3436825569630987394}
   - {fileID: 747150304226559341}
-  - {fileID: 3179711306413227814}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!61 &5919882509785352211
@@ -775,33 +774,6 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 2.5178833, y: 1.9874461}
   m_EdgeRadius: 0
---- !u!50 &2837672817059455977
-Rigidbody2D:
-  serializedVersion: 4
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8111357030720605686}
-  m_BodyType: 1
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 0
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 4
 --- !u!82 &4204863491595098720
 AudioSource:
   m_ObjectHideFlags: 0
@@ -963,8 +935,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemData: {fileID: 11400000, guid: bf4a3beb69816314b8789c7e17186ed4, type: 2}
   reloadpoint: 0
+  shellEjectLocation: {fileID: 7925674684694818305}
   magobject: {fileID: 3821109295153358080, guid: 6138e9264968cd043a82dfd0ccf97214, type: 3}
   fallingcount: 0.5
+  shellDrop:
+  - {fileID: 8300000, guid: bbd789a601ce1cb1e97d57b4dab34558, type: 3}
+  - {fileID: 8300000, guid: 91bf88c24f33d383a8ed51dd69f18b9f, type: 3}
+  - {fileID: 8300000, guid: b8363829cb040f34685206033b8cd190, type: 3}
 --- !u!1 &8299123618999316922
 GameObject:
   m_ObjectHideFlags: 0
